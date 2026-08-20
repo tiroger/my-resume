@@ -1,6 +1,14 @@
-/* Helper functions */
+/*
+ *  Skills
+ *
+ *  Renders the tag cloud in #listofskills from /skills. Each group key in
+ *  skills.json must match the id of its heading in index.html -- hovering a
+ *  heading then highlights that group's tags, and hovering a tag highlights
+ *  every tag sharing a group with it. Keys starting with "_" are metadata.
+ */
 
 var accentColor = "#69c";
+var skills = [];
 
 function colorSkills(aclass, acolor) {
 	d3.selectAll(aclass)
@@ -14,81 +22,74 @@ function resetSkills() {
 }
 
 function containsObject(skill, list) {
-    var i;
-    for (i = 0; i < list.length; i++) {
-        if (list[i].skill === skill) {
-            return i;
-        }
-    }
-    return -1;
+	for (var i = 0; i < list.length; i++) {
+		if (list[i].skill === skill) {
+			return i;
+		}
+	}
+	return -1;
 }
 
+/* Hovering a category heading highlights that category's tags. The group names
+   come from the data, so adding a group to skills.json plus a matching id in
+   the markup is all it takes -- there is no hard-coded list to fall out of sync
+   (which is exactly how this feature silently broke before). */
 function addHoverToCategories(categories, color) {
-	categories.forEach( function(label) {
-		d3.select("#" + label)
-			.on("mouseover", function(d) {colorSkills(".label-" + label, color)})
-			.on("mouseout", function(d) {resetSkills() } )
-	})
-
+	categories.forEach(function (group) {
+		var heading = d3.select("#" + group);
+		if (heading.empty()) { return; }
+		heading
+			.style("cursor", "default")
+			.on("mouseover", function () { colorSkills(".label-" + group, color); })
+			.on("mouseout", function () { resetSkills(); });
+	});
 }
 
 function getClassLabel(d) {
-	return "label label-skill " + d.class.map(function(d) { return "label-" + d }).join(" ")
+	return "label label-skill " + d.class.map(function (c) { return "label-" + c; }).join(" ");
 }
 
 function getClassLabelWd(d) {
-	return d.class.map(function(d) { return ".label-" + d }).join(",")
+	return d.class.map(function (c) { return ".label-" + c; }).join(",");
 }
 
-/* Add stuff to page */
-
-function addSkills() {
-
-	var skillset = d3.select("#listofskills").append("h4")
-
-	/* Add skill labels */
+function addSkills(groups) {
+	var skillset = d3.select("#listofskills").append("h4");
 
 	skillset
 		.selectAll("span")
 		.data(skills)
 		.enter()
 		.append("span")
-		.html(function(d) { return d.skill; })
-		.attr("class", function(d) { return getClassLabel(d) })
-		.on("mouseover", function(d) { colorSkills( getClassLabelWd(d) , accentColor) })
-		.on("mouseout", function(d) { resetSkills() } )
+		.text(function (d) { return d.skill; })
+		.attr("class", function (d) { return getClassLabel(d); })
+		.on("mouseover", function (d) { colorSkills(getClassLabelWd(d), accentColor); })
+		.on("mouseout", function () { resetSkills(); });
 
-	/* Hover effects on categories */
-
-	addHoverToCategories(["skillset1", "skillset2", "skillset3"], accentColor );
-
+	addHoverToCategories(groups, accentColor);
 }
 
-/* Load data and add skills */
-
 d3.json("/skills", function(error, json) {
-	if (error) return console.warn(error);
+	if (error) { return console.warn(error); }
 
-	var myarray = []
+	var groups = Object.keys(json).filter(function (k) { return k.charAt(0) !== "_"; });
+	var myarray = [];
 
-	for (key in json) {
-
+	groups.forEach(function (key) {
 		json[key].forEach(function (d) {
-
-			var i = containsObject(d, myarray)
-			if (i == -1) {
-				myarray[myarray.length] = { "skill": d, "class": [key]}
+			var i = containsObject(d, myarray);
+			if (i === -1) {
+				myarray[myarray.length] = { "skill": d, "class": [key] };
 			} else {
 				myarray[i].class.push(key);
 			}
-
-
 		});
-	}
+	});
 
-	skills = myarray
-	skills.sort(function(a,b) { return( d3.ascending(a.skill.toLowerCase(),b.skill.toLowerCase()) ) })
+	skills = myarray;
+	skills.sort(function (a, b) {
+		return d3.ascending(a.skill.toLowerCase(), b.skill.toLowerCase());
+	});
 
-	addSkills();
-
+	addSkills(groups);
 });

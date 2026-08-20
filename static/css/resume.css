@@ -1,12 +1,75 @@
+:root {
+	/* Avenir only exists on Apple platforms; Montserrat is already loaded as the
+	   nearest geometric fallback, then the usual system stack. */
+	--font-body: 'Avenir', 'Avenir Next', Montserrat, -apple-system, BlinkMacSystemFont,
+	             'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+	--font-mono: 'Avenir', 'Avenir Next', ui-monospace, SFMono-Regular,
+	             Menlo, Consolas, monospace;
+
+	/* #69c is the accent skills.js already animates the tags to */
+	--accent: #69c;
+	--accent-dark: #4a7fb5;
+	--rule: #e8e8e8;
+	--surface: #fff;
+}
+
+/*
+ *  Bootstrap 3 replacements
+ *  The page used to load Bootstrap 3 alongside Bootstrap 4 purely for these two
+ *  things: the Glyphicons icon font (emitted by timeline.js) and the .label pill
+ *  used by the skill cloud (skills.js). BS3 is gone; these are the only bits kept.
+ */
+
+@font-face {
+	font-family: 'Glyphicons Halflings';
+	src: url('../fonts/glyphicons-halflings-regular.woff2') format('woff2'),
+	     url('../fonts/glyphicons-halflings-regular.woff') format('woff'),
+	     url('../fonts/glyphicons-halflings-regular.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+.glyphicon {
+	position: relative;
+	top: 1px;
+	display: inline-block;
+	font-family: 'Glyphicons Halflings';
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+.glyphicon-star:before      { content: "\e006"; }
+.glyphicon-stats:before     { content: "\e185"; }
+.glyphicon-education:before { content: "\e233"; }
+
+.label {
+	display: inline;
+	padding: .2em .6em .3em;
+	font-size: 75%;
+	font-weight: 700;
+	line-height: 1;
+	color: #fff;
+	text-align: center;
+	white-space: nowrap;
+	vertical-align: baseline;
+	border: 1px solid #000;
+	border-radius: .25em;
+	position: relative;
+	top: -1px;
+}
+
 /*
  *  Timeline
  */
  body, html {
- 	font-family: 'Avenir', sans-serif;
+ 	font-family: var(--font-body);
  	text-rendering: optimizeLegibility !important;
  	-webkit-font-smoothing: antialiased !important;
  	color: #555;
- 	font-weight: light;
+ 	font-weight: 300;
  	width: 100% !important;
  	height: 100% !important;
   margin-top: 50px;
@@ -20,7 +83,7 @@
      float:right;
      margin-left: 10px;
      font-size: 1.2em;
-     font-family: 'Avenir', monospace;
+     font-family: var(--font-body), monospace;
      background-color: #f4f4f4;
      border: 1px solid #e8e8e8;
      /* border-radius: 10px; */
@@ -31,13 +94,21 @@
  }
 
  #name {
+   /* now the document's <h1>; must not inherit the decorative Lobster h1 rule */
+   font-family: var(--font-body);
    font-size: 24px;
    font-weight: 300;
+   margin: 0;
  }
 
  #job-title {
    font-size: 20px;
    font-weight: 300;
+   margin: 0 0 .5em 0;
+ }
+
+ #contact-email {
+   margin: 0;
  }
 
  #headshot {
@@ -70,8 +141,25 @@ h1 {
 
 }
 
+.section-display {
+	/* "ABOUT ME" used to be the page's <h1> purely for this look. It is an <h2>
+	   now (the name is the h1), so the decorative styling lives here instead. */
+	font-family: 'Lobster', cursive;
+	font-size: 4em;
+	margin-bottom: 10px;
+	font-weight: 700;
+}
+
+.summary-text {
+	/* was marked up as <h3> body text; same look, correct tag */
+	font-family: var(--font-body);
+	font-weight: lighter;
+	font-size: 1.2em;
+	margin-top: 1em;
+}
+
 h2 {
-    font-family: 'Avenir', sans-serif;
+    font-family: var(--font-body);
     font-weight: lighter;
     font-size: 2em;
     margin-top: 20px;
@@ -79,14 +167,14 @@ h2 {
 }
 
 h3 {
-    font-family: 'Avenir', sans-serif;
+    font-family: var(--font-body);
     font-weight: lighter;
     font-size: 1.2em;
     margin-top: 1em;
 }
 
 h4 {
-    font-family: 'Avenir', sans-serif;
+    font-family: var(--font-body);
     font-weight: lighter;
     font-size: 1.1em;
     margin-top: 1em;
@@ -106,6 +194,15 @@ h4 {
 
 @media print {
     .page-break { display: block; page-break-before: always; }
+
+    /* the rail and its markers are screen decoration */
+    .cv-entry { border-left: 0; padding-left: 0; }
+    .cv-marker { display: none; }
+    .skill-card, .pub-card { border: 0; padding: 0; box-shadow: none; }
+    /* Bootstrap's .collapse was display:none, so abstracts and card blurbs
+       never printed. Keep that -- a CV with 8 full abstracts is unusable. */
+    .disclosure-panel { display: none; }
+    .disclosure-toggle { display: none; }
     .content {
         width: 100% !important;
     }
@@ -116,7 +213,8 @@ h4 {
         border: 1px solid black;
     }
 
-    #present {
+    #present,
+    .tick {
         display: none;
     }
 
@@ -129,14 +227,11 @@ h4 {
     background-color: red !important;
 }
 
-#other h3 {
-    text-indent: -0.35em;
-    padding-left: 0.35em;
-}
+/* (removed: #other h3 indent hack -- entries now use the .cv-entry rail) */
 
 #timeline {
     position: relative;
-    padding: 10px 0px;
+    padding: 10px 0 1.6em;   /* room for the gridline year labels */
     overflow: auto;
 }
 
@@ -155,11 +250,30 @@ h4 {
 #present {
     height: 100%;
     position: absolute;
-    opacity: .3;
+    opacity: .55;
     z-index: -1;
-    border-left: 1px dotted black;
+    border-left: 2px solid var(--accent);
     top: 0px;
-    width: 10px;
+    width: 0;
+}
+
+/* five-year gridlines, drawn behind the bars */
+.tick {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-left: 1px dotted #ddd;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.tick span {
+    position: absolute;
+    bottom: -1.2em;
+    left: 3px;
+    font-size: .62rem;
+    letter-spacing: .04em;
+    color: #bbb;
 }
 
 .bar:hover {
@@ -193,7 +307,7 @@ h4 {
   text-indent: 1.5em
 }
 
-#manuscript-title {
+.manuscript-title {
     display: inline;
 }
 
@@ -204,21 +318,30 @@ h4 {
     margin-right: 10px;
     display: inline-block;
     overflow: hidden;
-    opacity: .6;
+    opacity: .85;
     position: relative;
     left: 2px;
     vertical-align: middle;
-    height: 12px;
+    height: 13px;
     min-width: 12px;
-
+    transition: opacity .2s ease, box-shadow .2s ease;
 }
 
 .bar:hover {
-    opacity: 1
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(102, 153, 204, .35);
 }
 
 .job {
     background-color: #69c
+}
+
+/* Experience had no colour rule at all, so the four job bars fell back to the
+   default grey while Education and Continuing Education were coloured -- the
+   most important category was the least distinguished. #00667C is the teal
+   already used for the list bullets. */
+.experience {
+    background-color: #00667C
 }
 
 .education {
@@ -236,14 +359,14 @@ h4 {
 ul { list-style-type: none; }
 
 li:before {
-    font-family: 'Glyphicons Halflings';;
+    font-family: 'Glyphicons Halflings';
     content: '\e080';
     margin: 0 5px 0 -30px;
     color: #00667C;
 }
 
 .skills-list {
-    font-family: 'Glyphicons Halflings';;
+    font-family: 'Glyphicons Halflings';
     content: '\e080';
     margin: 0 5px 0 -30px;
     color: #00667C;
@@ -259,7 +382,7 @@ li:before {
     margin: 3px;
 }
 
-#subtitle {
+.subtitle {
   font-size: 24px
 }
 
@@ -268,7 +391,7 @@ li:before {
 }
 
 .label-skill {
-  font-family: "Avenir";
+  font-family: var(--font-body);
   font-size: 14px;
   background-color: black;
   display: inline-block;
@@ -287,7 +410,7 @@ li:before {
 }
 
 /* .label-skillset {
-    font-family: "Avenir";
+    font-family: var(--font-body);
     font-size: 40px;
 } */
 
@@ -319,7 +442,7 @@ footer {
 }
 
 .card-title {
-  font-family: "Avenir";
+  font-family: var(--font-body);
   font-size: 20px
 }
 
@@ -355,7 +478,7 @@ a:focus, .btn:focus, .btn:active:focus, .btn.active:focus, .btn.focus, .btn:acti
 	margin-bottom: 50px;
 }
 .btn-custom {
-	font-family: 'Avenir';
+	font-family: var(--font-body);
 	text-transform: uppercase;
 	color: #444;
 	background-color: transparent;
@@ -421,7 +544,7 @@ ol.type li {
 	margin-right: 20px;
 }
 ol.type li a {
-	font-family: 'Avenir', sans-serif;
+	font-family: var(--font-body);
 	color: #444;
 	font-size: 14px;
 	padding: 10px 20px;
@@ -663,14 +786,11 @@ color: #777;
 		font-size: 24px;
   } */
 
-.verticalLine {
-  border-left: thin dashed black;
-  border-width: 0.25px;
-  padding: 15px
-}
+/* .verticalLine is gone: publications now use a self-reflowing CSS grid
+   (.pub-grid) instead of JS-paired columns with a divider element. */
 
 
-#manuscript-title {
+.manuscript-title {
   font-weight: bold;
 }
 
@@ -732,3 +852,413 @@ color: #777;
 	left: 50%; 
 	margin-left: -60px; /* Use half of the width (120/2 = 60), to center the tooltip */
   }
+
+/*
+ *  CV entries -- Experience, Education, Continuing Education
+ *  Rendered by renderSection() in static/js/timeline.js. Each entry hangs off a
+ *  vertical rail (the left border) with its glyph in a marker on the rail.
+ */
+
+.cv-entry {
+	position: relative;
+	padding: 0 0 1.9rem 2.1rem;
+	border-left: 2px solid var(--rule);
+	border-radius: 0 6px 6px 0;
+	transition: background-color .9s ease;
+}
+
+/* brief confirmation flash when a timeline bar scrolls you here */
+.cv-entry.is-flash {
+	background-color: rgba(102, 153, 204, .18);
+	transition: none;
+}
+
+/* stop the rail after the final entry instead of trailing into whitespace */
+.cv-entry:last-child {
+	border-left-color: transparent;
+	padding-bottom: .25rem;
+}
+
+.cv-marker {
+	position: absolute;
+	left: -0.95rem;
+	top: -0.1rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.8rem;
+	height: 1.8rem;
+	border-radius: 50%;
+	background: var(--surface);
+	border: 2px solid var(--rule);
+	color: var(--accent-dark);
+	font-size: .7rem;
+	transition: border-color .2s ease, color .2s ease;
+}
+
+.cv-entry:hover .cv-marker {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.cv-dates {
+	margin: 0 0 .2em;
+	font-size: .72em;
+	font-weight: 700;
+	letter-spacing: .07em;
+	text-transform: uppercase;
+	color: #999;
+}
+
+.cv-role {
+	margin: 0;
+	font-size: 1.12em;
+	font-weight: 600;
+	color: #333;
+}
+
+.cv-org {
+	margin: .1em 0 .6em;
+	font-size: .95em;
+	color: var(--accent-dark);
+}
+
+/* the rail already provides the indent the old .description padding gave */
+.cv-entry .description {
+	padding-left: 0;
+}
+
+
+/*
+ *  Skills
+ */
+
+.skill-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 1.5rem;
+	margin: 1.5rem 0 2.25rem;
+}
+
+.skill-card {
+	padding: 1.25rem;
+	border: 1px solid var(--rule);
+	border-radius: 8px;
+	background: var(--surface);
+	transition: box-shadow .22s ease, border-color .22s ease, transform .22s ease;
+}
+
+.skill-card:hover {
+	border-color: #d8d8d8;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .07);
+	transform: translateY(-2px);
+}
+
+.skill-icon {
+	display: block;
+	margin-bottom: .5rem;
+}
+
+/* .subtitle is the hover target skills.js binds to (id = skills.json group) */
+.skill-card .subtitle {
+	margin: 0 0 .6em;
+	font-size: 1.15em;
+	font-weight: 600;
+	color: #333;
+	border-bottom: 2px solid transparent;
+	display: inline-block;
+	transition: color .2s ease, border-color .2s ease;
+}
+
+.skill-card:hover .subtitle {
+	color: var(--accent-dark);
+	border-bottom-color: var(--accent);
+}
+
+.skill-card .skill-description {
+	margin: 0;
+	font-size: .9em;
+	line-height: 1.6;
+	color: #666;
+	text-align: left;
+}
+
+.skills-cloud-label {
+	margin-bottom: .2em;
+}
+
+.skills-cloud-hint {
+	margin: 0 0 .6em;
+	font-size: .8em;
+	color: #999;
+}
+
+/* the hint describes a hover interaction that does not exist on touch */
+@media (hover: none) {
+	.skills-cloud-hint { display: none; }
+}
+
+/*
+ *  Disclosure (show / hide) widgets  -- see static/js/disclosure.js
+ */
+
+.disclosure-panel {
+	overflow: hidden;
+	max-height: 0;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .2s ease, visibility .2s;
+}
+
+.disclosure-panel.is-open {
+	max-height: none;
+	opacity: 1;
+	visibility: visible;
+}
+
+.disclosure-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: .4em;
+	margin: .6em 0 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-family: var(--font-body);
+	font-size: .95em;
+	font-weight: 500;
+	color: var(--accent);
+	cursor: pointer;
+	transition: color .2s ease;
+}
+
+.disclosure-toggle::before {
+	content: "";
+	width: 0;
+	height: 0;
+	border-left: .38em solid currentColor;
+	border-top: .28em solid transparent;
+	border-bottom: .28em solid transparent;
+	transition: transform .25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.disclosure-toggle.is-open::before {
+	transform: rotate(90deg);
+}
+
+.disclosure-toggle:hover,
+.disclosure-toggle:focus-visible {
+	color: var(--accent-dark);
+}
+
+/* visible keyboard focus everywhere, without a permanent mouse outline */
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+
+/*
+ *  Publications
+ */
+
+.pub-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 1.5rem;
+	margin: 1.5rem 0 2rem;
+}
+
+.pub-card {
+	display: flex;
+	flex-direction: column;
+	padding: 1.15rem 1.25rem;
+	border: 1px solid var(--rule);
+	border-radius: 8px;
+	background: var(--surface);
+	transition: box-shadow .22s ease, border-color .22s ease, transform .22s ease;
+}
+
+.pub-card:hover {
+	border-color: #d8d8d8;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .07);
+	transform: translateY(-2px);
+}
+
+.pub-journal {
+	margin: 0 0 .35em;
+	font-size: .72em;
+	font-weight: 700;
+	letter-spacing: .07em;
+	text-transform: uppercase;
+	color: var(--accent-dark);
+}
+
+.pub-card .manuscript-title {
+	display: block;
+	margin: 0 0 .5em;
+	font-size: 1.02em;
+	font-weight: 600;
+	line-height: 1.35;
+	color: #333;
+}
+
+.pub-authors {
+	margin: 0 0 .35em;
+	font-size: .88em;
+	color: #777;
+}
+
+.pub-citation {
+	font-size: .88em;
+	font-style: italic;
+}
+
+/* collapsed: a three-line teaser rather than a bare button */
+.pub-abstract {
+	max-height: 4.6em;
+	opacity: 1;
+	visibility: visible;
+	margin-top: .7em;
+	-webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+	        mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+.pub-abstract.is-open {
+	max-height: none;
+	-webkit-mask-image: none;
+	        mask-image: none;
+}
+
+.pub-abstract p {
+	margin: 0;
+	font-size: .87em;
+	line-height: 1.55;
+	color: #666;
+	text-align: left;
+}
+
+/* the toggle sits at the bottom of the card however tall the card grows */
+.pub-card .disclosure-toggle {
+	margin-top: auto;
+	padding-top: .5em;
+	align-self: flex-start;
+}
+
+
+/*
+ *  Portfolio card tweaks to match
+ */
+
+.card {
+	border-radius: 8px;
+	overflow: hidden;
+	transition: box-shadow .22s ease, transform .22s ease;
+}
+
+.card:hover {
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .07);
+	transform: translateY(-2px);
+}
+
+.card .disclosure-panel.is-open {
+	margin-top: .5em;
+}
+
+/*
+ *  Strava totals  -- static/js/strava.js
+ */
+
+#strava-stats:empty {
+	display: none;
+}
+
+.strava-heading {
+	margin: 1.4rem 0 .6rem;
+	font-size: 1em;
+	font-weight: 600;
+	color: #333;
+}
+
+.strava-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: .9rem;
+	max-width: 620px;
+}
+
+.strava-stat {
+	display: flex;
+	flex-direction: column;
+	padding: .85rem 1rem;
+	border: 1px solid var(--rule);
+	border-radius: 8px;
+	background: var(--surface);
+	transition: border-color .22s ease, box-shadow .22s ease;
+}
+
+.strava-stat:hover {
+	border-color: #d8d8d8;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .07);
+}
+
+.strava-stat-label {
+	font-size: .68em;
+	font-weight: 700;
+	letter-spacing: .07em;
+	text-transform: uppercase;
+	color: #999;
+}
+
+.strava-stat-value {
+	margin: .15em 0 .1em;
+	font-size: 1.45em;
+	font-weight: 600;
+	color: #fc4c02;   /* Strava orange */
+	font-variant-numeric: tabular-nums;
+}
+
+.strava-stat-sub {
+	font-size: .78em;
+	color: #777;
+}
+
+.strava-note {
+	margin: .6em 0 0;
+	font-size: .75em;
+	color: #999;
+}
+
+/*
+ *  Responsive
+ *  The stylesheet previously had no breakpoints at all (only @media print), so the
+ *  floated header and two-column publication grid overflowed on phones.
+ */
+@media (max-width: 767px) {
+	body, html { margin-top: 20px; margin-bottom: 20px; }
+
+	#headshot, #contactbox {
+		float: none;
+		margin-left: 0;
+		height: auto;
+	}
+	#contactbox {
+		border-radius: 10px;
+		padding: 10px 15px;
+		margin-bottom: 15px;
+		font-size: 1em;
+	}
+	#headshot img {
+		height: auto;
+		max-width: 140px;
+		border-radius: 10px;
+	}
+
+	/* let wide content scroll inside itself instead of the page */
+	#timeline { overflow-x: auto; }
+
+	.description { padding-left: 1.25em; }
+	ul { padding-left: 1.5em; }
+}
