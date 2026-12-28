@@ -401,7 +401,7 @@ function draw() {
 }
 
 
-d3.json("/timeline", function(error, json) {
+d3.json("./static/data/timeline.json", function(error, json) {
 	if (error) return console.warn(error);
 	json.sort(function(a,b) { return( d3.ascending(a.startdate,b.startdate) ) })
 

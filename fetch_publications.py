@@ -32,7 +32,7 @@ EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "publications.config.json")
 OUTPUT = os.path.join(HERE, "static", "data", "publications.json")
-USER_AGENT = "my-resume build script (https://www.thecyclingscientist.com/)"
+USER_AGENT = "my-resume build script (https://resume.cyclingscientist.com/)"
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]

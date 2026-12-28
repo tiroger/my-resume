@@ -36,7 +36,7 @@ API = "https://www.strava.com/api/v3"
 TOKEN_URL = "https://www.strava.com/oauth/token"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTPUT = os.path.join(HERE, "static", "data", "strava.json")
-USER_AGENT = "my-resume build script (https://www.thecyclingscientist.com/)"
+USER_AGENT = "my-resume build script (https://resume.cyclingscientist.com/)"
 
 
 def load_dotenv():

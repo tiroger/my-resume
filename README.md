@@ -1,7 +1,7 @@
 # Resume — Roger Lefort
 
-Single-page CV served by a small Flask app and rendered with D3 v3.
-Live at <https://www.thecyclingscientist.com/>.
+Single-page static CV rendered with D3 v3, published by GitHub Pages.
+Live at <https://resume.cyclingscientist.com/>.
 
 ## Running locally
 
@@ -21,7 +21,7 @@ gunicorn app:app
 ## Layout
 
 ```
-app.py                  Flask app: serves index.html and two JSON endpoints
+app.py                  Flask app for Heroku: serves index.html and the JSON
 Procfile                web: gunicorn app:app
 .python-version         Python pinned for the Heroku build
 index.html              the whole page (Flask renders it as a template)
@@ -85,8 +85,12 @@ the `extra` list.
 
 ## Deployment
 
-Heroku builds from the GitHub repo, so **pushing to `master` redeploys the
-site**. Verify locally first.
+GitHub Pages publishes `master` as it is. The page reads its data straight from
+`static/data/`, so it needs no server.
+
+Heroku still serves the same page at <https://www.thecyclingscientist.com/>. It
+builds from the GitHub repo too, so **pushing to `master` redeploys both
+sites**. Verify locally first.
 
 
 ## Strava
@@ -115,8 +119,7 @@ same variables under the bare names `CLIENT_ID` / `CLIENT_SECRET` /
 Only totals are fetched, never activity names or GPS traces: activity titles
 routinely leak home and workplace locations.
 
-If `static/data/strava.json` does not exist the `/strava` route returns
-`{"available": false}` and the block simply does not render.
+If `static/data/strava.json` does not exist the block simply does not render.
 
 **Strava rotates refresh tokens.** If a run reports a new one, update the
 environment variable or the next run will fail.

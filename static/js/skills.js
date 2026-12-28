@@ -69,7 +69,7 @@ function addSkills(groups) {
 	addHoverToCategories(groups, accentColor);
 }
 
-d3.json("/skills", function(error, json) {
+d3.json("./static/data/skills.json", function(error, json) {
 	if (error) { return console.warn(error); }
 
 	var groups = Object.keys(json).filter(function (k) { return k.charAt(0) !== "_"; });

@@ -71,7 +71,7 @@ function animateCounts(grid, cards) {
 	});
 }
 
-d3.json("/strava", function(error, data) {
+d3.json("./static/data/strava.json", function(error, data) {
 	if (error) { return; }   // widget is optional; stay silent
 	renderStrava(data);
 });

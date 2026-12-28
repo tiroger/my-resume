@@ -55,7 +55,7 @@ function addPublication(grid, pub) {
 		.text("Read abstract");
 }
 
-d3.json("/publications", function(error, data) {
+d3.json("./static/data/publications.json", function(error, data) {
 	if (error) { return console.warn(error); }
 
 	renderPublications((data.publications || []).filter(function (p) {
