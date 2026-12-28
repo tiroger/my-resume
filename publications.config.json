@@ -1,0 +1,44 @@
+{
+  "_comment": [
+    "Input for fetch_publications.py, which regenerates static/data/publications.json.",
+    "'Lefort R[Author]' alone returns ~74 records belonging to at least four different",
+    "researchers, so the query narrows by Columbia affiliation, subject terms and known",
+    "co-authors. It currently returns 12 records, all genuine, with no false positives.",
+    "",
+    "visible_pmids  - the ones the page renders. Everything else is still fetched and",
+    "                 kept in publications.json, just not displayed; move a pmid into",
+    "                 this list to surface it.",
+    "exclude_pmids  - drop entirely (use if the query ever pulls in another R Lefort).",
+    "extra          - records PubMed does not index, e.g. preprints."
+  ],
+
+  "query": "Lefort R[Author] AND (Columbia[Affiliation] OR alzheimer*[All Fields] OR amyloid[All Fields] OR synap*[All Fields] OR neurodegener*[All Fields] OR Shelanski M[Author] OR Pozueta J[Author] OR \"Santa-Maria I\"[Author] OR Kizil C[Author] OR Bartolini F[Author] OR Troy C[Author] OR Arancio O[Author] OR Hodge J[Author])",
+
+  "visible_pmids": [
+    "35569721",
+    "32181251",
+    "30937395",
+    "25781952",
+    "24424028",
+    "23748737",
+    "22855816"
+  ],
+
+  "exclude_pmids": [],
+
+  "extra": [
+    {
+      "id": "biorxiv-2021-448790",
+      "pmid": null,
+      "title": "Alzheimer's disease-associated P460L mutation in ephrin receptor type A1 (EphA1) leads to dysregulated Rho-GTPase signaling.",
+      "authors": "Kim Y, Lasso G, Patel H, Vardarajan B, Santa-Maria I, Lefort R.",
+      "journal": "bioRxiv",
+      "citation": "bioRxiv 2021.06.17.448790",
+      "year": 2021,
+      "doi": "10.1101/2021.06.17.448790",
+      "url": "https://doi.org/10.1101/2021.06.17.448790",
+      "abstract": "Recently, late onset AD (LOAD) genome-wide association studies identified EphA1, a member of receptor tyrosine kinase family (RTK) as a disease associated loci. In the follow-up study where 3 independent LOAD cohorts were performed, a P460L coding mutation in EphA1 loci showed a significant association with LOAD. However, the role of EphA1 and P460L mutant EphA1 in AD is not fully understood. We have characterized this mutation biophysically and biochemically. Our structural in silico model and in vitro biochemical analysis demonstrate that EphA1-P460L mutation makes the receptor constitutively active suggesting a gain-of-toxic function leading to chronic EphA1 signaling in the brain. Moreover, we report that the EphA1 P460L variant triggers Rho-GTPase signaling dysregulation that could potentially contribute to spine morphology abnormalities and synaptic dysfunction observed in AD pathology.",
+      "visible": true
+    }
+  ]
+}

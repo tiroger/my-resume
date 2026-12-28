@@ -1,15 +1,50 @@
-var margin = parseInt(d3.select("#timeline").style("width")) * 0.67
-var width = parseInt(d3.select("#timeline").style("width")) - margin;
-var monthNames = [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" ];
+// Fraction of the container reserved for the hanging label text on the left.
+// This must be used by BOTH first paint and resize(); they used to disagree
+// (0.67 vs 0.25), so the timeline visibly jumped on the first window resize.
+var MARGIN_RATIO = 0.67;
+
+// ms between each bar in the load animation
+var BAR_STAGGER = 110;
+
+function containerWidth() {
+	return parseInt(d3.select("#timeline").style("width"));
+}
+
+function trackWidth() {
+	return containerWidth() * (1 - MARGIN_RATIO);
+}
+
+var margin = containerWidth() * MARGIN_RATIO;
+var width = trackWidth();
 var dataset, x, bar;
 
+// Dates MUST be parsed as local, never with new Date("YYYY-MM-DD").
+// That form is parsed as UTC midnight, so anywhere west of Greenwich it lands on
+// the previous day -- and d3.time.format renders in local time. Four of seven
+// entries were showing the wrong month because of this ("2021-01-01" printed as
+// December 2020), and the year-band highlight was off by one for the same reason.
+function parseDate(value) {
+	if (!value) { return new Date(); }              // "" means ongoing -> today
+	var p = String(value).split("-");
+	return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1);
+}
+
+function parseYear(year) {
+	return new Date(year, 0, 1);
+}
+
+// true calendar overlap between two entries
+function overlaps(a, b) {
+	return parseDate(a.enddate) >= parseDate(b.startdate) &&
+	       parseDate(a.startdate) <= parseDate(b.enddate);
+}
+
 function getWidth(t) {
-    var e;
-    return e = x("" != t.enddate ? new Date(t.enddate) : new Date), e - x(new Date(t.startdate))
+    return x(parseDate(t.enddate)) - x(parseDate(t.startdate))
 }
 
 function getMargin(t) {
-    return x(new Date(t.startdate))
+    return x(parseDate(t.startdate))
 }
 
 function getStyle(t) {
@@ -27,10 +62,10 @@ function getDate(t) {
 
  	}
 
-	var startmonth = format_month(new Date(t.startdate))
- 	var endmonth = format_month(new Date(t.enddate))
-	var startyear = format_year(new Date(t.startdate))
- 	var endyear = format_year(new Date(t.enddate))
+	var startmonth = format_month(parseDate(t.startdate))
+ 	var endmonth = format_month(parseDate(t.enddate))
+	var startyear = format_year(parseDate(t.startdate))
+ 	var endyear = format_year(parseDate(t.enddate))
 
 
  	if (t.enddate == "") {
@@ -65,19 +100,63 @@ function scrollTween(offset) {
 }
 
 
+// Honour the OS "reduce motion" setting: every duration below goes through this.
+var REDUCED_MOTION = window.matchMedia &&
+                     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function dur(ms) {
+	return REDUCED_MOTION ? 0 : ms;
+}
+
+// Clicking a bar scrolls to the matching CV entry. The old inline version was
+// copy-pasted into three handlers and derived the offset from
+// document.body.getClientRects()[0], which depends on body margins; page offset
+// is what we actually want. It also landed you somewhere with no confirmation,
+// so the entry now flashes briefly when you arrive.
+function scrollToEntry(d) {
+	var target = d3.select("h3#target_" + dataset.indexOf(d));
+	if (target.empty()) { return; }
+
+	var node = target.node();
+	var top = node.getBoundingClientRect().top + (window.pageYOffset || 0) - 20;
+
+	d3.transition()
+		.duration(dur(500))
+		.tween("scroll", scrollTween(top))
+		.each("end", function() { flashEntry(node.parentNode); });
+}
+
+// Done with a class rather than a d3 colour transition: d3 v3 may parse an
+// rgba() string as a colour and interpolate only the rgb channels, dropping the
+// alpha -- which would leave the highlight on instead of fading it out. CSS
+// owns the fade; .is-flash sets the colour with transition:none, and removing
+// it on the next frame lets the stylesheet ease back to transparent.
+function flashEntry(entry) {
+	if (!entry || REDUCED_MOTION || !entry.classList) { return; }
+	entry.classList.add("is-flash");
+	window.requestAnimationFrame(function() {
+		window.requestAnimationFrame(function() {
+			entry.classList.remove("is-flash");
+		});
+	});
+}
+
 function resize() {
-    margin = .25 * parseInt(d3.select("#timeline").style("width"))
-    width = parseInt(d3.select("#timeline").style("width")) - 2 * margin
+    margin = containerWidth() * MARGIN_RATIO
+    width = trackWidth()
 
     x.range([0, width])
 
     bar.selectAll("div")
     	.transition()
 		.ease("bounce")
-		.duration(500)
-		.delay(function(d,i) {return(i*100) })
+		.duration(dur(500))
+		.delay(function(d,i) { return dur(i*100) })
 		.style("width", function(t) { return getWidth(t) + "px"} )
 		.style("margin-left", function(t) { return getMargin(t) + "px"} )
+
+    d3.selectAll("#timeline div.tick")
+        .style("margin-left", function(y) { return x(parseYear(y)) + "px"; })
 
     d3.select("#present").style("margin-left", x(new Date())  + "px" )
 }
@@ -88,15 +167,33 @@ function key_func(d) {
 
 function draw() {
 
+	// The domain must span to the latest END date (or today for an ongoing role).
+	// Building it from start dates alone put "today" outside the scale, so the
+	// #present marker and the ongoing bar were extrapolated past the track and
+	// drifted further every year.
+	var minDate = d3.min(dataset, function(t) { return parseDate(t.startdate) });
+	var maxDate = d3.max(dataset, function(t) { return parseDate(t.enddate) });
+	if (maxDate < new Date()) { maxDate = new Date(); }
+
 	x = d3.time.scale()
 		.range([0, width])
-		.domain(d3.extent(dataset, function(t) {
-	        return new Date(t.startdate)
-	    }));
+		.domain([minDate, maxDate]);
 
-	var minyear = d3.min(dataset, function(d) { return new Date(d['startdate']).getFullYear() })
-	var maxyear = d3.max(dataset, function(d) { return new Date(d['enddate']).getFullYear() })
+	var minyear = d3.min(dataset, function(d) { return parseDate(d.startdate).getFullYear() })
+	var maxyear = d3.max(dataset, function(d) { return parseDate(d.enddate).getFullYear() })
 	var years = d3.range(minyear, maxyear + 1)
+
+	// Faint gridline every 5 years so a bar's position means something without
+	// having to hover it.
+	d3.select("#timeline")
+		.selectAll("div.tick")
+		.data(years.filter(function(y) { return y % 5 === 0; }))
+		.enter()
+		.append("div")
+		.attr("class", "tick")
+		.style("margin-left", function(y) { return x(parseYear(y)) + "px"; })
+		.append("span")
+		.text(function(y) { return y; })
 
 	var present = d3.select("#timeline")
 		.append("div")
@@ -105,7 +202,7 @@ function draw() {
 
 	present
 		.transition()
-		.duration(2000)
+		.duration(dur(2000))
 		.style("margin-left", x(new Date())  + "px")
 
 
@@ -121,15 +218,7 @@ function draw() {
 
 	bar.append("div")
 
-		.on("click", function(d) {
-
-			var target = d3.select("h3#target_" + dataset.indexOf(d));
-			var a = target.node().getClientRects()[0].top - document.body.getClientRects()[0].top + 20;
-
-			d3.transition()
-    			.duration(500)
-    			.tween("scroll", scrollTween(a));
-			})
+		.on("click", scrollToEntry)
 
 
 		.on("mouseout", function(d) {
@@ -137,12 +226,12 @@ function draw() {
 				.selectAll("div.foo")
 				.data(dataset, key_func)
 				.transition()
-				.duration(500)
+				.duration(dur(500))
 				.style("opacity",1)
 
 			d3.select("#timeline .year")
 				.transition()
-				.duration(500)
+				.duration(dur(500))
 				.style("width", 0)
 				.style("margin-left", 0)
 				.style("opacity",0)
@@ -150,20 +239,12 @@ function draw() {
 
 		.on("mouseover", function(d) {
 
-			var filteredyears = years
-				.filter(function(y) {
+			var startyear = parseDate(d.startdate).getFullYear();
+			var endyear = parseDate(d.enddate).getFullYear();
 
-					var startyear = new Date(d.startdate).getFullYear();
-
-					if (d.enddate != "") {
-						var endyear = new Date(d.enddate).getFullYear();
-					} else {
-						var endyear = new Date().getFullYear();
-					}
-
-					return (y <= endyear) && (y >= startyear)
-
-				})
+			var filteredyears = years.filter(function(y) {
+				return (y <= endyear) && (y >= startyear);
+			});
 
 			d3.select("#timeline")
 				.selectAll("div.year")
@@ -173,180 +254,154 @@ function draw() {
 				.append("div")
 				.attr("class","year")
 
-			yeardiv2
-				.style("width", x(new Date("" + (filteredyears[filteredyears.length-1] + 1))) - x(new Date("" + filteredyears[0])) + "px")
-				.style("margin-left", x(new Date("" + filteredyears[0]))  + "px" )
-				.style("background-color", "#eee")
-				.html("&nbsp;")
+			if (filteredyears.length) {
+				var bandLeft = x(parseYear(filteredyears[0]));
+				var bandWidth = x(parseYear(filteredyears[filteredyears.length-1] + 1)) - bandLeft;
 
-			var filtereddata = dataset
-				.filter(function(d) {
-					return filteredyears.indexOf(new Date(d.startdate).getFullYear()) != -1;
-				})
+				// start collapsed at the hovered bar and widen out to the span,
+				// rather than snapping in at full width
+				yeardiv2
+					.style("margin-left", getMargin(d) + "px")
+					.style("width", "0px")
+					.style("background-color", "#eee")
+					.html("&nbsp;")
+					.transition()
+					.duration(dur(380))
+					.ease("cubic-out")
+					.style("margin-left", bandLeft + "px")
+					.style("width", bandWidth + "px")
+			}
 
+			// Highlight everything that genuinely ran at the same time as the
+			// hovered entry. This used to test whether an entry's START year fell
+			// inside the hovered band, which dimmed concurrent roles that had
+			// begun earlier -- hovering the 2019 certificate dimmed the
+			// Principal Investigator role it was taken during.
 			d3.select("#timeline")
 				.selectAll("div.foo")
-				.data(filtereddata, key_func)
+				.data(dataset.filter(function(o) { return overlaps(o, d); }), key_func)
 				.transition()
-				.duration(500)
-				.style("opacity",1)
-
-			var filtereddata = dataset
-				.filter(function(d) {
-					return filteredyears.indexOf(new Date(d.startdate).getFullYear()) == -1;
-				})
+				.duration(dur(500))
+				.style("opacity", 1)
 
 			d3.select("#timeline")
 				.selectAll("div.foo")
-				.data(filtereddata, key_func)
-								.transition()
-				.duration(500)
-				.style("opacity",.2)
+				.data(dataset.filter(function(o) { return !overlaps(o, d); }), key_func)
+				.transition()
+				.duration(dur(500))
+				.style("opacity", .2)
 
 		})
 
 		.attr("class", function(t) { return "bar " + t.type })
+		// Final position straight away, zero width, then grow. The bars used to
+		// animate margin-left from 0 as well, so they slid in from the left edge
+		// while growing; and the stagger was 1000*Math.random(), which fired them
+		// in a random order. dataset is sorted by startdate, so staggering on the
+		// index reveals the career left to right as it actually happened.
+		.style("margin-left", function(t) { return getMargin(t) + "px" })
+		.style("min-width", "0px")
+		.style("width", "0px")
 		.transition()
-		.ease("bounce")
-		.duration(1000)
-		.delay(function(d,i) {return(1000*Math.random()) })
-		.style("width", function(t) { return getWidth(t) + "px"} )
-		.style("margin-left", function(t) { return getMargin(t) + "px"} )
+		.ease("cubic-out")
+		.duration(dur(650))
+		.delay(function(d, i) { return dur(BAR_STAGGER * i) })
+		.style("width", function(t) { return getWidth(t) + "px" })
+		.each("end", function() { d3.select(this).style("min-width", null); })
 
 
 	bar.append("b").html(function(t) { return(getDate(t)) } )
 
-		.on("click", function(d) {
+		.style("opacity", 0)
+		.each(function(d, i) {
+			d3.select(this).transition().delay(dur(BAR_STAGGER * i + 180))
+				.duration(dur(400)).style("opacity", 1);
+		})
 
-			var target = d3.select("h3#target_" + dataset.indexOf(d));
-			var a = target.node().getClientRects()[0].top - document.body.getClientRects()[0].top + 20;
-
-			d3.transition()
-    			.duration(500)
-    			.tween("scroll", scrollTween(a));
-			});
+		.on("click", scrollToEntry);
 
 	bar.append("span").html(function(t) {  return(getTitle(t)) })
 
-		.on("click", function(d) {
+		.style("opacity", 0)
+		.each(function(d, i) {
+			d3.select(this).transition().delay(dur(BAR_STAGGER * i + 260))
+				.duration(dur(400)).style("opacity", 1);
+		})
 
-			var target = d3.select("h3#target_" + dataset.indexOf(d));
-			var a = target.node().getClientRects()[0].top - document.body.getClientRects()[0].top + 20;
-
-			d3.transition()
-    			.duration(500)
-    			.tween("scroll", scrollTween(a));
-		});
+		.on("click", scrollToEntry);
 
 	bar.style("padding-left",function(t) { return getMargin(t) + "px";} )
 		.style("text-indent", function(t) { return "-" + getMargin(t) + "px"} )
 
-   	var filtered_exp = dataset
-   		.filter(function(d) { return d.type == "job" })
-   		.sort(function(a, b){ return d3.descending(a.startdate, b.startdate); });
+	// Render one CV section. Experience, Education and Continuing Education
+	// differ only in their container and which `type` they select, so they
+	// share one implementation.
+	//
+	// NOTE: there used to be a fourth block filtering `d.type == "job"`. No entry
+	// in timeline.json uses that type, so it rendered nothing -- and the real
+	// #experience pass below only worked because that empty selection had
+	// appended no divs for it to collide with.
 
-    var experience = d3.select('#experience')
-    	.selectAll('div')
-    	.data(filtered_exp)
-    	.enter()
-    	.append('div')
+	// role/organization are explicit fields; fall back to splitting the older
+	// "Role | Organization" title so the renderer still works on legacy data.
+	function splitTitle(t) {
+		if (t.role || t.organization) {
+			return { role: t.role || "", org: t.organization || "" };
+		}
+		var parts = (t.title || "").split("|");
+		return { role: parts[0].trim(), org: parts.slice(1).join("|").trim() };
+	}
 
-    title = experience.append('h3')
-    	.attr("id", function(d) { return "target_" + dataset.indexOf(d) });
+	// getDate() pads with &nbsp; for the timeline bars; not wanted as text here
+	function entryDate(t) {
+		return getDate(t).replace(/&nbsp;/g, " ").trim();
+	}
 
-    title.append("span")
-    	.attr("class", function(d) {return "glyphicon glyphicon-" + d.glyph })
-    	.attr("aria-hidden","true")
+	function renderSection(selector, type) {
+		var entries = dataset
+			.filter(function(d) { return d.type == type })
+			.sort(function(a, b) { return d3.descending(a.startdate, b.startdate) });
 
-    title.append("b").html(function(t) { return( "&nbsp;" + getDate(t)) } );
-    title.append("span").html(function(t) { return( getTitle(t)) } );
+		var section = d3.select(selector)
+			.selectAll("div.cv-entry")
+			.data(entries)
+			.enter()
+			.append("div")
+			.attr("class", "cv-entry");
 
-    experience.append("div")
-    	.attr("class","description")
-    	.html(function(t) { return t.description });
+		// marker sits on the vertical rail drawn by .cv-entry's left border
+		section.append("span")
+			.attr("class", "cv-marker")
+			.attr("aria-hidden", "true")
+			.append("span")
+			.attr("class", function(d) { return "glyphicon glyphicon-" + d.glyph });
 
-    var filtered_edu = dataset
-    	.filter(function(d) { return d.type == "education" })
-    	.sort(function(a, b){ return d3.descending(a.startdate, b.startdate); });
+		section.append("p")
+			.attr("class", "cv-dates")
+			.text(function(t) { return entryDate(t) });
 
-    var education = d3.select('#education')
-    	.selectAll("div")
-    	.data(filtered_edu)
-    	.enter()
-    	.append("div")
+		// keeps the h3#target_N hook the timeline bars scroll to
+		section.append("h3")
+			.attr("class", "cv-role")
+			.attr("id", function(d) { return "target_" + dataset.indexOf(d) })
+			.text(function(t) { return splitTitle(t).role });
 
-    title = education.append('h3')
-    	.attr("id", function(d) { return "target_" + dataset.indexOf(d) });
+		section.append("p")
+			.attr("class", "cv-org")
+			.text(function(t) { return splitTitle(t).org });
 
-    title.append("span")
-    	.attr("class", function(d) {return "glyphicon glyphicon-" + d.glyph })
-    	.attr("aria-hidden","true")
+		section.append("div")
+			.attr("class", "description")
+			.html(function(t) { return t.description });
+	}
 
-    title.append("b")
-    	.html(function(t) { return( "&nbsp;" + getDate(t)) } );
-
-    title.append("span")
-    	.html(function(t) { return( getTitle(t)) } );
-
-    education.append("div")
-    	.attr("class","description")
-    	.html(function(t) { return t.description });
-
-	var filtered_exp = dataset
-    	.filter(function(d) { return d.type == "experience" })
-    	.sort(function(a, b){ return d3.descending(a.startdate, b.startdate); });
-     var other = d3.select('#experience')
-    	.selectAll("div")
-    	.data(filtered_exp)
-    	.enter()
-    	.append("div")
-
-    title = other.append('h3')
-    	.attr("id", function(d) { return "target_" + dataset.indexOf(d) });
-
-     title.append("span")
-    	.attr("class", function(d) {return "glyphicon glyphicon-" + d.glyph })
-    	.attr("aria-hidden","true")
-
-    title.append("b")
-    	.html(function(t) { return( "&nbsp;" + getDate(t)) } );
-
-    title.append("span")
-    	.html(function(t) { return( getTitle(t)) } );
-
-    other.append("div")
-    	.attr("class","description")
-    	.html(function(t) { return t.description });
-
-      var filtered_other = dataset
-        	.filter(function(d) { return d.type == "other" })
-        	.sort(function(a, b){ return d3.descending(a.startdate, b.startdate); });
-         var other = d3.select('#other')
-        	.selectAll("div")
-        	.data(filtered_other)
-        	.enter()
-        	.append("div")
-
-        title = other.append('h3')
-        	.attr("id", function(d) { return "target_" + dataset.indexOf(d) });
-
-         title.append("span")
-        	.attr("class", function(d) {return "glyphicon glyphicon-" + d.glyph })
-        	.attr("aria-hidden","true")
-
-        title.append("b")
-        	.html(function(t) { return( "&nbsp;" + getDate(t)) } );
-
-        title.append("span")
-        	.html(function(t) { return( getTitle(t)) } );
-
-        other.append("div")
-        	.attr("class","description")
-        	.html(function(t) { return t.description });
+	renderSection("#experience", "experience");
+	renderSection("#education", "education");
+	renderSection("#other", "other");
 }
 
 
-d3.json("/timeline", function(error, json) {
+d3.json("./static/data/timeline.json", function(error, json) {
 	if (error) return console.warn(error);
 	json.sort(function(a,b) { return( d3.ascending(a.startdate,b.startdate) ) })
 

@@ -1,7 +1,74 @@
 {
+  "_comment": [
+    "Keys must match the id of the corresponding heading in index.html so that",
+    "hovering a heading highlights that category's tags (static/js/skills.js).",
+    "A skill listed under several keys highlights from any of them.",
+    "'general' has no heading and simply renders without a hover source."
+  ],
 
-	"skillset1": ["Project Management", "Leadership", "Critical Thinking", "Creative Problem Solving", "Communication"],
-	"skillset2": ["French (Native)", "Spanish (Fluent)", "Creole (Native)"],
-	"skillset3": ["Making Coffee"]
+  "neuroscience": [
+    "CNS Disease Research",
+    "Alzheimer's Disease",
+    "In Vivo / In Vitro Disease Modeling",
+    "Transgenic Mouse Models",
+    "Primary and iPSC Cell Culture",
+    "Biochemistry",
+    "Molecular Biology",
+    "Molecular Signaling",
+    "Gene Editing (RNAi, Viral Vectors)",
+    "Experimental Design",
+    "Data Analysis and Interpretation",
+    "Bioinformatics",
+    "Scientific and Grant Writing"
+  ],
 
+  "datascience": [
+    "Data and Quantitative Analysis",
+    "Statistical Analysis",
+    "Predictive Modeling",
+    "Machine Learning Algorithms",
+    "Bayesian Statistics",
+    "Unsupervised Learning",
+    "Linear Programming",
+    "Experimental Design",
+    "Data Mining and Visualization Tools",
+    "Data Visualization",
+    "Decision Analytics",
+    "Bioinformatics",
+    "Data Analysis and Interpretation"
+  ],
+
+  "programming": [
+    "Python",
+    "pandas / NumPy / SciPy",
+    "scikit-learn",
+    "TensorFlow / Keras",
+    "R",
+    "SQL",
+    "JavaScript",
+    "HTML / CSS",
+    "D3.js",
+    "Plotly / Matplotlib",
+    "Streamlit",
+    "Flask",
+    "Docker",
+    "AWS",
+    "PostgreSQL / MongoDB / SQL Server",
+    "Tableau / Power BI",
+    "Git",
+    "Machine Learning Algorithms",
+    "Data Visualization"
+  ],
+
+  "general": [
+    "Project Management",
+    "Creative Problem Solving",
+    "Communication",
+    "Presentation",
+    "Mentoring and Team Leadership",
+    "French (Native)",
+    "Creole (Native)",
+    "Spanish (Fluent)",
+    "Making Coffee"
+  ]
 }
