@@ -49,9 +49,7 @@ function addPublication(grid, pub) {
 		.attr("class", "disclosure-toggle")
 		.attr("type", "button")
 		.attr("aria-controls", panelId)
-		.attr("aria-expanded", "false")
-		.attr("data-label-collapsed", "Read abstract")
-		.attr("data-label-expanded", "Hide abstract")
+		.attr("aria-haspopup", "dialog")
 		.text("Read abstract");
 }
 

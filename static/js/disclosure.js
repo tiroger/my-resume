@@ -1,64 +1,126 @@
 /*
- *  Disclosure (show/hide) widgets
+ *  Reading panel
  *
- *  Replaces Bootstrap's collapse plugin, which was the only reason this page
- *  loaded jQuery and bootstrap.bundle.js at all (~166 KB for one interaction).
+ *  "Read more" and "Read abstract" open the full text in one shared <dialog>.
+ *  Expanding text inside a card made that card far taller than its neighbours:
+ *  publications left a blank gap across the row, and project cards jumped
+ *  between columns. With a dialog, nothing on the page moves.
  *
- *  Markup contract:
- *      <button class="disclosure-toggle" aria-controls="PANEL_ID"
- *              aria-expanded="false"
- *              data-label-collapsed="Read abstract"
- *              data-label-expanded="Hide abstract">Read abstract</button>
- *      <div id="PANEL_ID" class="disclosure-panel">...</div>
+ *  Markup contract, inside a .card or .pub-card:
+ *      <button class="disclosure-toggle" aria-controls="PANEL_ID">Read more</button>
+ *      <div id="PANEL_ID" class="disclosure-panel">...full text...</div>
  *
- *  A real <button> is used rather than an <a href="#">, so keyboard and screen
- *  reader behaviour comes for free. Clicks are handled by one delegated
- *  listener, so panels rendered later by D3 work without re-binding.
+ *  The dialog is filled from the card itself, so there is no second copy of the
+ *  content to maintain. A native modal <dialog> brings Escape to close, focus
+ *  kept inside, and focus returned to the button afterwards. Clicks are handled
+ *  by one delegated listener, so cards rendered later by D3 work too.
  */
 
 (function () {
 	"use strict";
 
-	var DURATION = 260;
+	var root = document.documentElement;
+	var dialog, content;
 
-	function prefersReducedMotion() {
-		return window.matchMedia &&
-		       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	function el(tag, className, text) {
+		var node = document.createElement(tag);
+		if (className) { node.className = className; }
+		if (text) { node.textContent = text; }
+		return node;
 	}
 
-	function toggle(button) {
-		var panel = document.getElementById(button.getAttribute("aria-controls"));
-		if (!panel) { return; }
+	function link(source, className, text) {
+		var a = el("a", className, text);
+		a.href = source.href;
+		a.target = "_blank";
+		a.rel = "noopener noreferrer";
+		return a;
+	}
 
-		var willOpen = button.getAttribute("aria-expanded") !== "true";
-		var startHeight = panel.getBoundingClientRect().height;
+	function build() {
+		dialog = el("dialog", "reader");
+		dialog.setAttribute("aria-labelledby", "reader-title");
 
-		// flip to the final state first, then animate from the remembered height:
-		// the end state lives in CSS, so nothing has to be cleaned up afterwards
-		panel.classList.toggle("is-open", willOpen);
-		button.setAttribute("aria-expanded", String(willOpen));
-		button.classList.toggle("is-open", willOpen);
+		var close = el("button", "reader-close", "\u00d7");
+		close.type = "button";
+		close.setAttribute("aria-label", "Close");
+		close.addEventListener("click", function () { dialog.close(); });
 
-		var label = willOpen ? button.dataset.labelExpanded : button.dataset.labelCollapsed;
-		if (label) {
-			button.textContent = label;
+		content = el("div", "reader-content");
+		dialog.appendChild(close);
+		dialog.appendChild(content);
+
+		// .reader-content covers the whole box, so a click on the dialog element
+		// itself can only have landed on the backdrop
+		dialog.addEventListener("click", function (event) {
+			if (event.target === dialog) { dialog.close(); }
+		});
+		dialog.addEventListener("close", function () {
+			root.style.overflow = "";
+			root.style.paddingRight = "";
+		});
+		document.body.appendChild(dialog);
+	}
+
+	function fill(card, panel) {
+		content.textContent = "";
+
+		function copy(selector) {
+			var node = card.querySelector(selector);
+			if (node) { content.appendChild(node.cloneNode(true)); }
 		}
 
-		if (prefersReducedMotion() || typeof panel.animate !== "function") { return; }
+		copy(".pub-journal");
+		var title = el("h3", "reader-title", card.querySelector(".card-title, .manuscript-title").textContent);
+		title.id = "reader-title";
+		content.appendChild(title);
+		copy(".pub-authors");
+		copy(".tech-stack");
 
-		var endHeight = panel.getBoundingClientRect().height;
-		if (startHeight === endHeight) { return; }
+		var text = el("div", "reader-text");
+		Array.prototype.forEach.call(panel.childNodes, function (node) {
+			text.appendChild(node.cloneNode(true));
+		});
+		content.appendChild(text);
 
-		panel.animate(
-			[{ height: startHeight + "px" }, { height: endHeight + "px" }],
-			{ duration: DURATION, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
-		);
+		var links = el("p", "reader-links");
+		var paper = card.querySelector(".pub-citation");
+		if (paper) {
+			links.appendChild(link(paper, "reader-primary", "Read the paper"));
+			links.appendChild(el("span", "", paper.textContent));
+		} else {
+			links.appendChild(link(card.querySelector(".card-body a"), "reader-primary", "Open project"));
+			links.appendChild(link(card.querySelector(".card-footer a"), "", "View code"));
+		}
+		content.appendChild(links);
+	}
+
+	function open(button) {
+		var card = button.closest(".card, .pub-card");
+		var panel = document.getElementById(button.getAttribute("aria-controls"));
+		if (!card || !panel) { return; }
+		if (!dialog) { build(); }
+
+		fill(card, panel);
+
+		// stop the page scrolling behind the panel; the padding stands in for the
+		// scrollbar so the page doesn't shift sideways where scrollbars take space
+		var scrollbar = window.innerWidth - root.clientWidth;
+		root.style.overflow = "hidden";
+		if (scrollbar) { root.style.paddingRight = scrollbar + "px"; }
+
+		dialog.showModal();
+		dialog.scrollTop = 0;
 	}
 
 	document.addEventListener("click", function (event) {
 		var button = event.target.closest(".disclosure-toggle");
-		if (!button) { return; }
-		event.preventDefault();
-		toggle(button);
+		if (button) { open(button); }
+	});
+
+	// the button opens a dialog now; it no longer expands anything in place
+	Array.prototype.forEach.call(document.querySelectorAll(".disclosure-toggle"), function (button) {
+		button.removeAttribute("aria-expanded");
+		button.setAttribute("aria-haspopup", "dialog");
 	});
 })();

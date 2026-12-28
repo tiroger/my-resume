@@ -199,10 +199,9 @@ h4 {
     .cv-entry { border-left: 0; padding-left: 0; }
     .cv-marker { display: none; }
     .skill-card, .pub-card { border: 0; padding: 0; box-shadow: none; }
-    /* Bootstrap's .collapse was display:none, so abstracts and card blurbs
-       never printed. Keep that -- a CV with 8 full abstracts is unusable. */
-    .disclosure-panel { display: none; }
-    .disclosure-toggle { display: none; }
+    /* a CV with 8 full abstracts is unusable on paper; !important because the
+       screen rules for these come later in the file */
+    .disclosure-panel, .disclosure-toggle, .reader { display: none !important; }
     .content {
         width: 100% !important;
     }
@@ -1002,27 +1001,13 @@ color: #777;
 }
 
 /*
- *  Disclosure (show / hide) widgets  -- see static/js/disclosure.js
+ *  Reading panel  -- see static/js/disclosure.js
  */
 
-.disclosure-panel {
-	overflow: hidden;
-	max-height: 0;
-	opacity: 0;
-	visibility: hidden;
-	transition: opacity .2s ease, visibility .2s;
-}
-
-.disclosure-panel.is-open {
-	max-height: none;
-	opacity: 1;
-	visibility: visible;
-}
+/* the full text stays in the card as the source the panel copies from */
+.disclosure-panel { display: none; }
 
 .disclosure-toggle {
-	display: inline-flex;
-	align-items: center;
-	gap: .4em;
 	margin: .6em 0 0;
 	padding: 0;
 	border: 0;
@@ -1030,29 +1015,93 @@ color: #777;
 	font-family: var(--font-body);
 	font-size: .95em;
 	font-weight: 500;
-	color: var(--accent);
-	cursor: pointer;
-	transition: color .2s ease;
-}
-
-.disclosure-toggle::before {
-	content: "";
-	width: 0;
-	height: 0;
-	border-left: .38em solid currentColor;
-	border-top: .28em solid transparent;
-	border-bottom: .28em solid transparent;
-	transition: transform .25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.disclosure-toggle.is-open::before {
-	transform: rotate(90deg);
-}
-
-.disclosure-toggle:hover,
-.disclosure-toggle:focus-visible {
 	color: var(--accent-dark);
+	cursor: pointer;
 }
+
+.disclosure-toggle:hover { text-decoration: underline; }
+
+.reader {
+	width: min(46rem, calc(100% - 2rem));
+	max-height: calc(100% - 4rem);
+	padding: 0;
+	border: 0;
+	border-radius: 12px;
+	background: var(--surface);
+	color: #444;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.reader::backdrop { background: rgba(0, 41, 60, .45); }
+
+.reader[open] { animation: reader-in .18s ease-out; }
+
+@keyframes reader-in {
+	from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reader[open] { animation: none; }
+}
+
+.reader-content { padding: 2rem 2.25rem; }
+
+/* stays in reach while a long abstract scrolls */
+.reader-close {
+	position: sticky;
+	top: .75rem;
+	z-index: 1;
+	float: right;
+	width: 2.5rem;
+	height: 2.5rem;
+	margin: .75rem .75rem 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #f1f3f5;
+	color: #444;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.reader-close:hover { background: #e2e6ea; }
+
+.reader-title {
+	margin: 0 0 .6rem;
+	font-size: 1.4rem;
+	font-weight: 600;
+	line-height: 1.35;
+	color: #333;
+}
+
+.reader-text {
+	margin: 1rem 0 1.5rem;
+	font-size: 1rem;
+	line-height: 1.65;
+}
+
+.reader-text p { margin: 0; text-align: left; }
+
+.reader-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .6rem 1.25rem;
+	margin: 0;
+	font-size: .95rem;
+}
+
+.reader-primary,
+.reader-primary:hover {
+	padding: .5em 1.1em;
+	border-radius: 6px;
+	background: #00293C;
+	color: #fff;
+}
+
 
 /* visible keyboard focus everywhere, without a permanent mouse outline */
 a:focus-visible,
@@ -1118,20 +1167,14 @@ button:focus-visible {
 	font-style: italic;
 }
 
-/* collapsed: a three-line teaser rather than a bare button */
+/* a three-line teaser; the full abstract opens in the reading panel */
 .pub-abstract {
+	display: block;
 	max-height: 4.6em;
-	opacity: 1;
-	visibility: visible;
 	margin-top: .7em;
+	overflow: hidden;
 	-webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 	        mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-}
-
-.pub-abstract.is-open {
-	max-height: none;
-	-webkit-mask-image: none;
-	        mask-image: none;
 }
 
 .pub-abstract p {
@@ -1183,10 +1226,6 @@ button:focus-visible {
 	color: #2f5f8f;
 	font-size: .78rem;
 	line-height: 1.5;
-}
-
-.card .disclosure-panel.is-open {
-	margin-top: .5em;
 }
 
 /*
