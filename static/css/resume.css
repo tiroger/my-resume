@@ -1092,7 +1092,8 @@ button:focus-visible {
 	align-self: flex-start;
 }
 
-/* same rhythm as the bullets; the last block's margin would sit above the button */
+/* same rhythm as the bullets; the panel itself sets the gap above the button */
+.card .disclosure-panel { margin-bottom: 1rem; }
 .card .disclosure-panel p { margin: 0 0 .75rem; line-height: 1.6; }
 .card .disclosure-panel ul + p { margin-top: .75rem; }
 .card .disclosure-panel > :last-child { margin-bottom: 0; }
