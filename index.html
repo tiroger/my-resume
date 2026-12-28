@@ -158,27 +158,27 @@
 			<div class="card-columns">
 			
 		<div class="card">
-			<a href="https://my-strava-viewer.herokuapp.com/" target="_blank" rel="noopener noreferrer">
+			<a href="https://windchaser.io/" target="_blank" rel="noopener noreferrer">
     		<picture>
 				<source srcset="./static/images/bicycles.webp" type="image/webp">
-				<img class="card-img-top" src="./static/images/bicycles.gif" alt="Cyclists riding, illustrating the Strava dashboard project">
+				<img class="card-img-top" src="./static/images/bicycles.gif" alt="Cyclists riding, illustrating the WindChaser cycling project">
 			</picture></a>
     		<div class="card-body">
-      			<a href="https://my-strava-viewer.herokuapp.com/" target="_blank" rel="noopener noreferrer"><h5 class="card-title">Strava Dashboard w/ Plotly and Streamlit</h5></a>
-      			<p class="card-text disclosure-panel" id="park">This dashboard accesses data through the Strava API to track my activities and workouts. Its purpose is to create a personal activity heatmap (similar to the paid Strava feature for Summit members), and encompasses a greater variety of data analysis and visualization options. A full list of features is listed below:<br>
+      			<a href="https://windchaser.io/" target="_blank" rel="noopener noreferrer"><h5 class="card-title">WindChaser: Cycling Wind Forecasts and Training Analytics</h5></a>
+      			<p class="card-text disclosure-panel" id="park">WindChaser uses my Strava history to find the hours when the wind is on my side. It predicts, hour by hour for the week ahead, how long each segment I ride will take in the forecast wind, and when I have the best chance of beating my record. Features include:<br>
 				<br>
-				- Data Updated in realtime and stored on AWS<br>
-				- Lifetime stats and yearly progression<br>
-				- Summary table of all activities<br>
-				- Ride maps and stats + elevation profile from Google Elevation API<br>
-				- Goals and progress charts<br>
-				- Bike-specific metrics<br>
-				- Historical map of all bike rides
+				- Best riding window for each segment, with an animated wind map<br>
+				- Route planner comparing every start hour of the week<br>
+				- Ride times predicted from physics and models fitted to my own rides<br>
+				- Training history since 2012: load, fitness, power and VO2max<br>
+				- Route heatmap, activity log and year in review<br>
+				- Written briefings by Claude on Amazon Bedrock<br>
+				- Serverless on AWS, built with Terraform and GitHub Actions
 				</p>
 				<button class="disclosure-toggle" type="button" aria-controls="park" aria-expanded="false" data-label-collapsed="Read more" data-label-expanded="Show less">Read more</button>
     		</div>
     		<div class="card-footer">
-      			<a href="https://github.com/tiroger/my-strava" target="_blank" rel="noopener noreferrer"><small class="text-muted">github.com/tiroger/my-strava</small></a>
+      			<a href="https://github.com/tiroger/windchaser-ai" target="_blank" rel="noopener noreferrer"><small class="text-muted">github.com/tiroger/windchaser-ai</small></a>
     		</div>
   		</div>
 		 
@@ -228,19 +228,23 @@
 		<!-- 3 -->
 		<!-- change here -->
 		<div class="card">
-			<a href="https://github.com/tiroger/NLP-SOTU" target="_blank" rel="noopener noreferrer">
+			<a href="https://sotu.cyclingscientist.com/" target="_blank" rel="noopener noreferrer">
     		<picture>
 				<source srcset="./static/images/sotu_resized.webp" type="image/webp">
-				<img class="card-img-top" src="./static/images/sotu_resized.gif" alt="Animated US Capitol, illustrating the State of the Union NLP project">
+				<img class="card-img-top" src="./static/images/sotu_resized.gif" alt="Animated donkey with an elephant's trunk speaking at a podium, illustrating the State of the Union NLP project">
 			</picture></a>
     		<div class="card-body">
-				<a href="https://github.com/tiroger/NLP-SOTU" target="_blank" rel="noopener noreferrer"><h5 class="card-title">NLP - Analyzing State of the Union Speeches</h5></a>
-      			<p class="card-text disclosure-panel" id="sotu">Summary: Scraping transcripts of State of the Union Addresses from The American Presidency Project, using Selenium and BeautifulSoup.<br>
+				<a href="https://sotu.cyclingscientist.com/" target="_blank" rel="noopener noreferrer"><h5 class="card-title">NLP - Analyzing State of the Union Speeches</h5></a>
+      			<p class="card-text disclosure-panel" id="sotu">A natural-language analysis of every State of the Union message from 1790 to 2026: 243 messages from 43 presidents, about 2 million words. The interactive site covers:<br>
 					<br>
-					- 229 transcripts and dates were collected from 43 presidents<br>
-					- Data was augmented with party information and transcripts were cleaned to generate a corpus and a document-term matrix (DTM) with Sklearn<br>
-					- Exploratory Data Analysis was done on the DTM to generate word clouds and a bar graph of the unique words used by each president during their speeches.<br>
-					- Sentiment Analysis was done on the cleaned corpus using Spacy and TextBlob to evaluate how speeches have evolved over time and to determine whether these is a clear difference across party lines.
+					- How length, reading level and vocabulary have changed<br>
+					- Tone and emotion of every sentence, estimated with transformer models<br>
+					- Policy topics by decade, checked against human-coded data<br>
+					- The words that set each president and party apart<br>
+					- Searchable word and phrase trends<br>
+					- A map of which speeches are most alike, and a world map of the places they mention<br>
+					<br>
+					Built with Python, spaCy, Hugging Face transformers, scikit-learn, Altair and marimo.
 				</p>
 				<button class="disclosure-toggle" type="button" aria-controls="sotu" aria-expanded="false" data-label-collapsed="Read more" data-label-expanded="Show less">Read more</button>
     		</div>
