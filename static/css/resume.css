@@ -1077,9 +1077,13 @@ button:focus-visible {
 	gap: 1.5rem;
 }
 
-/* four projects: two by two, so no row is left with a single card */
+/* six projects: two or three across, so every row is full */
 @media (min-width: 768px) {
 	.card-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 992px) {
+	.card-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .card-columns .card {
