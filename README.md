@@ -29,7 +29,7 @@ static/css/resume.css   all custom styling; Bootstrap 4 comes from a CDN
 static/js/timeline.js   D3 career timeline + the Experience/Education sections
 static/js/skills.js     D3 skill-tag cloud
 static/js/publications.js  publication cards, from static/data/publications.json
-static/js/disclosure.js    show/hide widgets (replaces Bootstrap's collapse)
+static/js/disclosure.js    reading panel for project details and abstracts
 static/js/strava.js        cycling totals block in Online Presence
 fetch_publications.py   regenerates publications.json from PubMed
 fetch_strava.py         regenerates strava.json from the Strava API
