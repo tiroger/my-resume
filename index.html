@@ -186,19 +186,20 @@
 			<a href="https://ratlas.cyclingscientist.com/" target="_blank" rel="noopener noreferrer">
 			<picture>
 				<source srcset="./static/images/nyc_rat.webp" type="image/webp">
-				<img class="card-img-top" src="./static/images/nyc_rat.gif" alt="Animated rat, illustrating the NYC rat population analysis">
+				<img class="card-img-top" src="./static/images/nyc_rat.gif" alt="Animated rats chasing a man along a subway platform, illustrating the NYC rat sightings atlas">
 			</picture></a>
 			<div class="card-body">
-				<a href="https://ratlas.cyclingscientist.com/" target="_blank" rel="noopener noreferrer"><h5 class="card-title">Analyzing NYC Rat Population w/ Tableau</h5></a>
-				<p class="card-text disclosure-panel" id="rats">Rats in New York City are prevalent, as in many densely populated areas. For a long time, the exact number of rats in New York City was unknown, and a common urban legend was that there were up to four times as many rats as people. In 2014, however, scientists more accurately measured the entire city's rat population to be approximately only 25% of the number of humans; i.e., there were approximately 2 million rats to New York's 8.4 million people at the time of the study.<br>
-				Data is from 2010-Sept 16th, 2017 and includes date, location (lat/lon), type of structure, borough, and community
-				board.
+				<a href="https://ratlas.cyclingscientist.com/" target="_blank" rel="noopener noreferrer"><h5 class="card-title">Ratlas: An Interactive Atlas of NYC Rat Sightings</h5></a>
+				<p class="card-text disclosure-panel" id="rats">Ratlas maps every rat sighting reported to New York City's 311 service since 2010, refreshed weekly from NYC Open Data. Counts are reports, not rats. Features include:<br>
 				<br>
-				Questions<br>
-				Q1 - Which Borough and zip codes have the most rat sightings?<br>
-				Q2 - Is there a correlation with zip code population?<br>
-				Q3 - Have rat sightings increased over the years?<br>
-				Q4 - Is there a seasonal pattern to rat sightings?</p>
+				- Zoomable ZIP code map, filtered by borough and date<br>
+				- Monthly trends, seasonal heatmap and borough comparison<br>
+				- Year-by-year playback of the hotspots<br>
+				- Where rats are seen, and which properties are reported repeatedly<br>
+				- Results of the city's own rodent inspections<br>
+				<br>
+				Built with React, D3 and Vite, with automated data checks and deployment through GitHub Actions.
+				</p>
 				<button class="disclosure-toggle" type="button" aria-controls="rats" aria-expanded="false" data-label-collapsed="Read more" data-label-expanded="Show less">Read more</button>
 
 			</div>
