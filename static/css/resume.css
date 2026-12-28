@@ -785,20 +785,25 @@ color: #777;
 	color: var(--accent-dark);
 }
 
-.description ul {
+/* one bullet style everywhere: these entries and the project cards */
+.description ul,
+.card .disclosure-panel ul {
 	margin: 0;
 	padding-left: 1.1rem;
 	list-style: disc;
 }
 
-.description li {
+.description li,
+.card .disclosure-panel li {
 	padding-left: .25rem;
 	line-height: 1.6;
 }
 
-.description li + li { margin-top: .4rem; }
+.description li + li,
+.card .disclosure-panel li + li { margin-top: .4rem; }
 
-.description li::marker {
+.description li::marker,
+.card .disclosure-panel li::marker {
 	font-size: .8em;
 	color: #a9b4be;
 }
@@ -1086,6 +1091,11 @@ button:focus-visible {
 	margin-top: auto;
 	align-self: flex-start;
 }
+
+/* same rhythm as the bullets; the last block's margin would sit above the button */
+.card .disclosure-panel p { margin: 0 0 .75rem; line-height: 1.6; }
+.card .disclosure-panel ul + p { margin-top: .75rem; }
+.card .disclosure-panel > :last-child { margin-bottom: 0; }
 
 /* tag pills: each project's tech stack, and the skill cloud */
 .tech-stack,
