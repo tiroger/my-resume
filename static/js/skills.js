@@ -7,18 +7,16 @@
  *  every tag sharing a group with it. Keys starting with "_" are metadata.
  */
 
-var accentColor = "#69c";
 var skills = [];
 
-function colorSkills(aclass, acolor) {
-	d3.selectAll(aclass)
-		.transition()
-		.duration(400)
-		.style("background-color", acolor);
+// the colours and the fade live in resume.css (.skill-tags li.is-lit)
+function lightSkills(selector) {
+	resetSkills();
+	d3.selectAll(selector).classed("is-lit", true);
 }
 
 function resetSkills() {
-	colorSkills(".label-skill", "black");
+	d3.selectAll(".skill-tags li").classed("is-lit", false);
 }
 
 function containsObject(skill, list) {
@@ -34,39 +32,39 @@ function containsObject(skill, list) {
    come from the data, so adding a group to skills.json plus a matching id in
    the markup is all it takes -- there is no hard-coded list to fall out of sync
    (which is exactly how this feature silently broke before). */
-function addHoverToCategories(categories, color) {
+function addHoverToCategories(categories) {
 	categories.forEach(function (group) {
 		var heading = d3.select("#" + group);
 		if (heading.empty()) { return; }
 		heading
 			.style("cursor", "default")
-			.on("mouseover", function () { colorSkills(".label-" + group, color); })
+			.on("mouseover", function () { lightSkills(".skill-" + group); })
 			.on("mouseout", function () { resetSkills(); });
 	});
 }
 
 function getClassLabel(d) {
-	return "label label-skill " + d.class.map(function (c) { return "label-" + c; }).join(" ");
+	return d.class.map(function (c) { return "skill-" + c; }).join(" ");
 }
 
 function getClassLabelWd(d) {
-	return d.class.map(function (c) { return ".label-" + c; }).join(",");
+	return d.class.map(function (c) { return ".skill-" + c; }).join(",");
 }
 
 function addSkills(groups) {
-	var skillset = d3.select("#listofskills").append("h4");
+	var skillset = d3.select("#listofskills").append("ul").attr("class", "skill-tags");
 
 	skillset
-		.selectAll("span")
+		.selectAll("li")
 		.data(skills)
 		.enter()
-		.append("span")
+		.append("li")
 		.text(function (d) { return d.skill; })
 		.attr("class", function (d) { return getClassLabel(d); })
-		.on("mouseover", function (d) { colorSkills(getClassLabelWd(d), accentColor); })
+		.on("mouseover", function (d) { lightSkills(getClassLabelWd(d)); })
 		.on("mouseout", function () { resetSkills(); });
 
-	addHoverToCategories(groups, accentColor);
+	addHoverToCategories(groups);
 }
 
 d3.json("./static/data/skills.json", function(error, json) {

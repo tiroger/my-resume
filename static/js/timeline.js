@@ -118,7 +118,8 @@ function scrollToEntry(d) {
 	if (target.empty()) { return; }
 
 	var node = target.node();
-	var top = node.getBoundingClientRect().top + (window.pageYOffset || 0) - 20;
+	// the entry, not the role: on phones the dates sit above the role
+	var top = node.parentNode.getBoundingClientRect().top + (window.pageYOffset || 0) - 20;
 
 	d3.transition()
 		.duration(dur(500))
@@ -358,7 +359,7 @@ function draw() {
 
 	// getDate() pads with &nbsp; for the timeline bars; not wanted as text here
 	function entryDate(t) {
-		return getDate(t).replace(/&nbsp;/g, " ").trim();
+		return getDate(t).replace(/&nbsp;/g, " ").replace(" - ", " \u2013 ").trim();
 	}
 
 	function renderSection(selector, type) {
@@ -372,13 +373,6 @@ function draw() {
 			.enter()
 			.append("div")
 			.attr("class", "cv-entry");
-
-		// marker sits on the vertical rail drawn by .cv-entry's left border
-		section.append("span")
-			.attr("class", "cv-marker")
-			.attr("aria-hidden", "true")
-			.append("span")
-			.attr("class", function(d) { return "glyphicon glyphicon-" + d.glyph });
 
 		section.append("p")
 			.attr("class", "cv-dates")

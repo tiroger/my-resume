@@ -14,54 +14,6 @@
 }
 
 /*
- *  Bootstrap 3 replacements
- *  The page used to load Bootstrap 3 alongside Bootstrap 4 purely for these two
- *  things: the Glyphicons icon font (emitted by timeline.js) and the .label pill
- *  used by the skill cloud (skills.js). BS3 is gone; these are the only bits kept.
- */
-
-@font-face {
-	font-family: 'Glyphicons Halflings';
-	src: url('../fonts/glyphicons-halflings-regular.woff2') format('woff2'),
-	     url('../fonts/glyphicons-halflings-regular.woff') format('woff'),
-	     url('../fonts/glyphicons-halflings-regular.ttf') format('truetype');
-	font-weight: normal;
-	font-style: normal;
-	font-display: swap;
-}
-
-.glyphicon {
-	position: relative;
-	top: 1px;
-	display: inline-block;
-	font-family: 'Glyphicons Halflings';
-	font-style: normal;
-	font-weight: 400;
-	line-height: 1;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-}
-.glyphicon-star:before      { content: "\e006"; }
-.glyphicon-stats:before     { content: "\e185"; }
-.glyphicon-education:before { content: "\e233"; }
-
-.label {
-	display: inline;
-	padding: .2em .6em .3em;
-	font-size: 75%;
-	font-weight: 700;
-	line-height: 1;
-	color: #fff;
-	text-align: center;
-	white-space: nowrap;
-	vertical-align: baseline;
-	border: 1px solid #000;
-	border-radius: .25em;
-	position: relative;
-	top: -1px;
-}
-
-/*
  *  Timeline
  */
  body, html {
@@ -94,7 +46,6 @@
  }
 
  #name {
-   /* now the document's <h1>; must not inherit the decorative Lobster h1 rule */
    font-family: var(--font-body);
    font-size: 24px;
    font-weight: 300;
@@ -132,23 +83,6 @@
     margin-top: 50px;
     margin-bottom: 50px;
 } */
-
-h1 {
-    font-family: 'Lobster', cursive;
-    font-size: 4em;
-    margin-bottom: 10px;
-    font-weight: 700;
-
-}
-
-.section-display {
-	/* "ABOUT ME" used to be the page's <h1> purely for this look. It is an <h2>
-	   now (the name is the h1), so the decorative styling lives here instead. */
-	font-family: 'Lobster', cursive;
-	font-size: 4em;
-	margin-bottom: 10px;
-	font-weight: 700;
-}
 
 .summary-text {
 	/* was marked up as <h3> body text; same look, correct tag */
@@ -195,9 +129,6 @@ h4 {
 @media print {
     .page-break { display: block; page-break-before: always; }
 
-    /* the rail and its markers are screen decoration */
-    .cv-entry { border-left: 0; padding-left: 0; }
-    .cv-marker { display: none; }
     .skill-card, .pub-card { border: 0; padding: 0; box-shadow: none; }
     /* a CV with 8 full abstracts is unusable on paper; !important because the
        screen rules for these come later in the file */
@@ -220,10 +151,6 @@ h4 {
     #timeline {
         overflow: none !important;
     }
-}
-
-.label-hover {
-    background-color: red !important;
 }
 
 /* (removed: #other h3 indent hack -- entries now use the .cv-entry rail) */
@@ -290,10 +217,6 @@ h4 {
     padding: 3px
 }
 
-.glyphicon {
-    padding: 0 .35em;
-}
-
 .lab {
   width: 20%; height: auto;
   padding-right: 15px;
@@ -357,32 +280,6 @@ h4 {
  *  Body
  */
 
-ul { list-style-type: none; }
-
-li:before {
-    font-family: 'Glyphicons Halflings';
-    content: '\e080';
-    margin: 0 5px 0 -30px;
-    color: #00667C;
-}
-
-.skills-list {
-    font-family: 'Glyphicons Halflings';
-    content: '\e080';
-    margin: 0 5px 0 -30px;
-    color: #00667C;
-}
-
-
-#listofskills h4 {
-    display: flex;
-    flex-wrap: wrap;
-}
-
-#listofskills h4 span.label {
-    margin: 3px;
-}
-
 .subtitle {
   font-size: 24px
 }
@@ -391,33 +288,10 @@ li:before {
   font-size: 24px;
 }
 
-.label-skill {
-  font-family: var(--font-body);
-  font-size: 14px;
-  background-color: black;
-  display: inline-block;
-  vertical-align: middle;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  box-shadow: 0 0 1px rgba(0, 0, 0, 0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  -moz-osx-font-smoothing: grayscale;
-  position: relative;
-  -webkit-transition-property: color;
-  transition-property: color;
-  -webkit-transition-duration: 0.3s;
-  transition-duration: 0.3s;
-}
-
 /* .label-skillset {
     font-family: var(--font-body);
     font-size: 40px;
 } */
-
-.description {
-    padding-left: 2.25em;
-}
 
 a.top {
     position: relative;
@@ -856,77 +730,69 @@ color: #777;
 
 /*
  *  CV entries -- Experience, Education, Continuing Education
- *  Rendered by renderSection() in static/js/timeline.js. Each entry hangs off a
- *  vertical rail (the left border) with its glyph in a marker on the rail.
+ *  Rendered by renderSection() in static/js/timeline.js. Dates sit in their own
+ *  column, flush with the section headings; everything else shares one left edge.
+ *  On phones the dates stack above the role (see Responsive).
  */
 
 .cv-entry {
-	position: relative;
-	padding: 0 0 1.9rem 2.1rem;
-	border-left: 2px solid var(--rule);
-	border-radius: 0 6px 6px 0;
-	transition: background-color .9s ease;
+	display: grid;
+	grid-template-columns: 12rem minmax(0, 50rem);
+	column-gap: 1.5rem;
+	margin-bottom: 2.5rem;
+	border-radius: 2px;
+	transition: background-color .9s ease, box-shadow .9s ease;
 }
 
-/* brief confirmation flash when a timeline bar scrolls you here */
+/* brief confirmation flash when a timeline bar scrolls you here; the shadow
+   extends the colour past the text, which has no padding of its own */
 .cv-entry.is-flash {
-	background-color: rgba(102, 153, 204, .18);
+	background-color: #e3edf6;
+	box-shadow: 0 0 0 .75rem #e3edf6;
 	transition: none;
 }
 
-/* stop the rail after the final entry instead of trailing into whitespace */
-.cv-entry:last-child {
-	border-left-color: transparent;
-	padding-bottom: .25rem;
-}
+.cv-entry > * { grid-column: 2; }
 
-.cv-marker {
-	position: absolute;
-	left: -0.95rem;
-	top: -0.1rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 1.8rem;
-	height: 1.8rem;
-	border-radius: 50%;
-	background: var(--surface);
-	border: 2px solid var(--rule);
-	color: var(--accent-dark);
-	font-size: .7rem;
-	transition: border-color .2s ease, color .2s ease;
-}
-
-.cv-entry:hover .cv-marker {
-	border-color: var(--accent);
-	color: var(--accent);
-}
-
-.cv-dates {
-	margin: 0 0 .2em;
-	font-size: .72em;
-	font-weight: 700;
-	letter-spacing: .07em;
-	text-transform: uppercase;
-	color: #999;
+.cv-entry > .cv-dates {
+	grid-column: 1;
+	grid-row: 1;
+	margin: 0;
+	font-size: .9rem;
+	line-height: 1.5rem;
+	color: #6b6b6b;
 }
 
 .cv-role {
 	margin: 0;
-	font-size: 1.12em;
+	font-size: 1.12rem;
 	font-weight: 600;
+	line-height: 1.5rem;
 	color: #333;
 }
 
 .cv-org {
-	margin: .1em 0 .6em;
-	font-size: .95em;
+	margin: .1rem 0 .75rem;
+	font-size: .95rem;
 	color: var(--accent-dark);
 }
 
-/* the rail already provides the indent the old .description padding gave */
-.cv-entry .description {
-	padding-left: 0;
+.description ul {
+	margin: 0;
+	padding-left: 1.1rem;
+	list-style: disc;
+}
+
+.description li {
+	padding-left: .25rem;
+	line-height: 1.6;
+}
+
+.description li + li { margin-top: .4rem; }
+
+.description li::marker {
+	font-size: .8em;
+	color: #a9b4be;
 }
 
 
@@ -992,7 +858,7 @@ color: #777;
 .skills-cloud-hint {
 	margin: 0 0 .6em;
 	font-size: .8em;
-	color: #999;
+	color: #6b6b6b;
 }
 
 /* the hint describes a hover interaction that does not exist on touch */
@@ -1213,7 +1079,9 @@ button:focus-visible {
 	align-self: flex-start;
 }
 
-.tech-stack {
+/* tag pills: each project's tech stack, and the skill cloud */
+.tech-stack,
+.skill-tags {
 	display: flex;
 	flex-wrap: wrap;
 	gap: .35rem;
@@ -1222,9 +1090,8 @@ button:focus-visible {
 	list-style: none;
 }
 
-.tech-stack li::before { content: none; }
-
-.tech-stack li {
+.tech-stack li,
+.skill-tags li {
 	padding: .15em .6em;
 	border: 1px solid #d5e2f0;
 	border-radius: 999px;
@@ -1234,6 +1101,20 @@ button:focus-visible {
 	line-height: 1.5;
 }
 
+.skill-tags { gap: .5rem; margin-bottom: 1.5rem; }
+
+.skill-tags li {
+	padding: .25em .8em;
+	font-size: .875rem;
+	cursor: default;
+	transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+}
+
+.skill-tags li.is-lit {
+	border-color: #2f5f8f;
+	background: #2f5f8f;
+	color: #fff;
+}
 /*
  *  Strava totals  -- static/js/strava.js
  */
@@ -1329,6 +1210,6 @@ button:focus-visible {
 	/* gridlines are too close here for a label on each */
 	#timeline .tick:nth-child(even) span { display: none; }
 
-	.description { padding-left: 1.25em; }
-	ul { padding-left: 1.5em; }
+	.cv-entry { display: block; }
+	.cv-entry > .cv-dates { margin-bottom: .1rem; }
 }

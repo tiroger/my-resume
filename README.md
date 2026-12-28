@@ -36,7 +36,7 @@ fetch_strava.py         regenerates strava.json from the Strava API
 publications.config.json which papers to fetch and which to display
 static/data/*.json      the CV content — edit these, not the markup
 static/images/          every image the page uses
-static/fonts/           Glyphicons Halflings (icons in the timeline)
+static/fonts/           Glyphicons Halflings (no longer used)
 ```
 
 ## Editing the CV
@@ -46,7 +46,7 @@ Career entries and skills are **data**, not markup:
 - `static/data/timeline.json` — one object per role or degree.
   `type` must be `experience`, `education`, or `other`; those map to the
   Experience, Education, and Continuing Education sections.
-  `glyph` is a Glyphicons name (`star`, `education`, `stats`).
+  `glyph` is left over from the old entry icons and is ignored.
   Leave `enddate` as `""` for an ongoing role — the timeline reads that as
   "Present" and extends the scale to today.
 - `static/data/skills.json` — groups of skill names rendered as the tag cloud.
