@@ -738,14 +738,14 @@ color: #777;
 
 /*
  *  CV entries -- Experience, Education, Continuing Education
- *  Rendered by renderSection() in static/js/timeline.js. Dates sit in their own
- *  column, flush with the section headings; everything else shares one left edge.
- *  On phones the dates stack above the role (see Responsive).
+ *  Rendered by renderSection() in static/js/timeline.js. The role and its
+ *  dates share the top line, and the bullets fill the width below in two columns
+ *  (one on phones).
  */
 
 .cv-entry {
 	display: grid;
-	grid-template-columns: 12rem minmax(0, 50rem);
+	grid-template-columns: minmax(0, 1fr) auto;
 	column-gap: 1.5rem;
 	margin-bottom: 2.5rem;
 	border-radius: 2px;
@@ -760,10 +760,15 @@ color: #777;
 	transition: none;
 }
 
-.cv-entry > * { grid-column: 2; }
+.cv-entry > * { grid-column: 1 / -1; }
+
+.cv-entry > .cv-role {
+	grid-column: 1;
+	grid-row: 1;
+}
 
 .cv-entry > .cv-dates {
-	grid-column: 1;
+	grid-column: 2;
 	grid-row: 1;
 	margin: 0;
 	font-size: .9rem;
@@ -780,7 +785,9 @@ color: #777;
 }
 
 .cv-org {
-	margin: .1rem 0 .75rem;
+	margin: .1rem 0 .9rem;
+	padding-bottom: .6rem;
+	border-bottom: 1px solid var(--rule);
 	font-size: .95rem;
 	color: var(--accent-dark);
 }
@@ -1098,6 +1105,18 @@ button:focus-visible {
 .card .disclosure-panel ul + p { margin-top: .75rem; }
 .card .disclosure-panel > :last-child { margin-bottom: 0; }
 
+@media (min-width: 768px) {
+	/* a lone bullet keeps the full width */
+	.description ul:not(:has(> li:only-child)) {
+		columns: 2;
+		column-gap: 3rem;
+	}
+
+	/* spacing goes below each bullet, so both columns start on the same line */
+	.description li { break-inside: avoid; margin-bottom: .4rem; }
+	.description li + li { margin-top: 0; }
+}
+
 /* tag pills: each project's tech stack, and the skill cloud */
 .tech-stack,
 .skill-tags {
@@ -1229,6 +1248,4 @@ button:focus-visible {
 	/* gridlines are too close here for a label on each */
 	#timeline .tick:nth-child(even) span { display: none; }
 
-	.cv-entry { display: block; }
-	.cv-entry > .cv-dates { margin-bottom: .1rem; }
 }
