@@ -142,6 +142,10 @@ function flashEntry(entry) {
 }
 
 function resize() {
+    // Phones fire resize when the address bar hides or shows during a scroll.
+    // Only the height changes then, so there is nothing to redraw.
+    if (trackWidth() === width) { return; }
+
     margin = containerWidth() * MARGIN_RATIO
     width = trackWidth()
 

@@ -232,7 +232,9 @@ h4 {
 #timeline {
     position: relative;
     padding: 10px 0 1.6em;   /* room for the gridline year labels */
-    overflow: auto;
+    /* sideways only: any vertical scroll here swallows the page's wheel events */
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
 .year {
@@ -261,7 +263,7 @@ h4 {
 .tick {
     position: absolute;
     top: 0;
-    height: 100%;
+    height: calc(100% - .8rem);   /* leaves the year label inside #timeline */
     border-left: 1px dotted #ddd;
     z-index: -2;
     pointer-events: none;
@@ -945,13 +947,14 @@ color: #777;
 	border: 1px solid var(--rule);
 	border-radius: 8px;
 	background: var(--surface);
-	transition: box-shadow .22s ease, border-color .22s ease, transform .22s ease;
+	transition: box-shadow .22s ease, border-color .22s ease;
 }
 
+/* Hover never moves a card. Moving the card would slide it out from under a
+   pointer resting on its edge, and it would flicker as the page scrolls. */
 .skill-card:hover {
 	border-color: #d8d8d8;
 	box-shadow: 0 4px 16px rgba(0, 0, 0, .07);
-	transform: translateY(-2px);
 }
 
 .skill-icon {
@@ -1078,13 +1081,12 @@ button:focus-visible {
 	border: 1px solid var(--rule);
 	border-radius: 8px;
 	background: var(--surface);
-	transition: box-shadow .22s ease, border-color .22s ease, transform .22s ease;
+	transition: box-shadow .22s ease, border-color .22s ease;
 }
 
 .pub-card:hover {
 	border-color: #d8d8d8;
 	box-shadow: 0 4px 16px rgba(0, 0, 0, .07);
-	transform: translateY(-2px);
 }
 
 .pub-journal {
@@ -1155,12 +1157,11 @@ button:focus-visible {
 .card {
 	border-radius: 8px;
 	overflow: hidden;
-	transition: box-shadow .22s ease, transform .22s ease;
+	transition: box-shadow .22s ease;
 }
 
 .card:hover {
 	box-shadow: 0 4px 16px rgba(0, 0, 0, .07);
-	transform: translateY(-2px);
 }
 
 .card .disclosure-panel.is-open {
@@ -1258,6 +1259,9 @@ button:focus-visible {
 
 	/* let wide content scroll inside itself instead of the page */
 	#timeline { overflow-x: auto; }
+
+	/* gridlines are too close here for a label on each */
+	#timeline .tick:nth-child(even) span { display: none; }
 
 	.description { padding-left: 1.25em; }
 	ul { padding-left: 1.5em; }
