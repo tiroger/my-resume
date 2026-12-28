@@ -1077,14 +1077,47 @@ button:focus-visible {
 	gap: 1.5rem;
 }
 
-/* six projects: two or three across, so every row is full */
+/* four projects: two by two, so no row is left with a single card */
 @media (min-width: 768px) {
 	.card-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 992px) {
-	.card-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Side projects: compact cards under the main ones */
+.side-projects-title { margin: 2.75rem 0 1rem; }
+
+.side-projects {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.5rem;
 }
+
+@media (min-width: 768px) {
+	.side-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.side-project {
+	display: grid;
+	grid-template-columns: 84px minmax(0, 1fr);
+	gap: 1rem;
+	align-items: start;
+	padding: 1rem;
+	border: 1px solid rgba(0, 0, 0, .125);
+	border-radius: .5rem;
+	break-inside: avoid;
+}
+
+.side-project img {
+	display: block;
+	width: 84px;
+	height: 84px;
+	object-fit: cover;
+	border-radius: .5rem;
+}
+
+.side-project h5 { margin: 0; font-size: 1.05rem; }
+.side-project p { margin: .2rem 0 .55rem; font-size: .9rem; line-height: 1.45; }
+.side-project .tech-stack { margin: 0; }
+.side-project .tech-stack li { font-size: .72rem; }
 
 .card-columns .card {
 	display: flex;

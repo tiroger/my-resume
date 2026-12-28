@@ -198,41 +198,6 @@
   		</div>
 		 
 		<div class="card">
-			<a href="https://github.com/tiroger/parquetry" target="_blank" rel="noopener noreferrer">
-			<picture>
-				<source srcset="./static/images/parquetry.webp" type="image/webp">
-				<img class="card-img-top" src="./static/images/parquetry.png" alt="Parquetry app icon: three table columns made of herringbone wood">
-			</picture></a>
-			<div class="card-body">
-				<a href="https://github.com/tiroger/parquetry" target="_blank" rel="noopener noreferrer"><h5 class="card-title">Parquetry: A Fast Viewer for Large Data Files</h5></a>
-				<ul class="tech-stack" aria-label="Tech stack">
-					<li>Rust</li>
-					<li>DuckDB</li>
-					<li>GPUI</li>
-					<li>Apache Arrow</li>
-					<li>AWS S3</li>
-					<li>Homebrew</li>
-					<li>GitHub Actions</li>
-				</ul>
-				<div class="card-text disclosure-panel" id="parquetry">
-					<p>Parquetry is a desktop app for macOS and Windows that opens Parquet, CSV, JSON, Arrow, Excel, Delta Lake and Iceberg data, on disk or on S3. Features include:</p>
-					<ul>
-						<li>Opens a 19 GB file with 600 million rows in under a second</li>
-						<li>Distribution, missing values and range shown in every column header</li>
-						<li>Filters, search and SQL across open files</li>
-						<li>Compares two datasets for schema changes, missing rows and changed values</li>
-						<li>Opens the current view as a marimo notebook, or copies it as SQL, Polars or pandas code</li>
-						<li>Installs with Homebrew or Scoop, with signed Mac releases that update themselves</li>
-					</ul>
-				</div>
-				<button class="disclosure-toggle" type="button" aria-controls="parquetry" aria-expanded="false" data-label-collapsed="Read more" data-label-expanded="Show less">Read more</button>
-			</div>
-			<div class="card-footer">
-				<a href="https://github.com/tiroger/parquetry" target="_blank" rel="noopener noreferrer"><small class="text-muted">github.com/tiroger/parquetry</small></a>
-			</div>
-		</div>
-
-		<div class="card">
 			<a href="https://ratlas.cyclingscientist.com/" target="_blank" rel="noopener noreferrer">
 			<picture>
 				<source srcset="./static/images/nyc_rat.webp" type="image/webp">
@@ -359,40 +324,6 @@
 			</div>
 		</div>
 
-		<div class="card">
-			<a href="https://github.com/tiroger/cube-club" target="_blank" rel="noopener noreferrer">
-			<picture>
-				<source srcset="./static/images/cube_club.webp" type="image/webp">
-				<img class="card-img-top" src="./static/images/cube_club.png" alt="Smiling, waving puzzle cube, the Cube Club mascot">
-			</picture></a>
-			<div class="card-body">
-				<a href="https://github.com/tiroger/cube-club" target="_blank" rel="noopener noreferrer"><h5 class="card-title">Cube Club: A Rubik's Cube Workshop for Kids</h5></a>
-				<ul class="tech-stack" aria-label="Tech stack">
-					<li>Swift</li>
-					<li>AppKit</li>
-					<li>WebKit</li>
-					<li>JavaScript</li>
-					<li>Apple Vision</li>
-					<li>Core Image</li>
-					<li>GitHub Actions</li>
-				</ul>
-				<div class="card-text disclosure-panel" id="cubeclub">
-					<p>Cube Club is a Mac app that teaches kids to solve a Rubik's Cube, with short lessons and an interactive 3D cube. Features include:</p>
-					<ul>
-						<li>35 lessons in four stages, from a first solve to speed solving</li>
-						<li>Computer vision that reads a real cube through the camera, entirely on the Mac</li>
-						<li>A step-by-step solution for any scanned cube</li>
-						<li>No accounts, ads or streaks, and progress stays on the device</li>
-						<li>Signed and notarized releases that update themselves</li>
-					</ul>
-				</div>
-				<button class="disclosure-toggle" type="button" aria-controls="cubeclub" aria-expanded="false" data-label-collapsed="Read more" data-label-expanded="Show less">Read more</button>
-			</div>
-			<div class="card-footer">
-				<a href="https://github.com/tiroger/cube-club" target="_blank" rel="noopener noreferrer"><small class="text-muted">github.com/tiroger/cube-club</small></a>
-			</div>
-		</div>
-
 		<!-- 5 --> 
 		<!-- <div class="card">
 			<a href="https://tiroger.github.io/Global-Earthquake-Data-Visualization/" target="_blank" rel="noopener noreferrer">
@@ -433,6 +364,43 @@
       			<a href="https://github.com/tiroger/nyc-vehicle-collisions" target="_blank" rel="noopener noreferrer"><small class="text-muted">github.com/tiroger/nyc-vehicle-collisions</small></a>
     		</div>
 		  </div> -->
+		</div>
+
+		<!-- SIDE PROJECTS: compact cards, no "Read more" -->
+		<h3 class="side-projects-title">Side Projects</h3>
+		<div class="side-projects">
+			<article class="side-project">
+				<picture>
+					<source srcset="./static/images/parquetry.webp" type="image/webp">
+					<img src="./static/images/parquetry.png" alt="" width="84" height="84" loading="lazy">
+				</picture>
+				<div>
+					<h5><a href="https://github.com/tiroger/parquetry" target="_blank" rel="noopener noreferrer">Parquetry</a></h5>
+					<p>A desktop viewer for Parquet and other large data files, on disk or on S3.</p>
+					<ul class="tech-stack" aria-label="Tech stack">
+						<li>Rust</li>
+						<li>DuckDB</li>
+						<li>GPUI</li>
+						<li>Apache Arrow</li>
+					</ul>
+				</div>
+			</article>
+			<article class="side-project">
+				<picture>
+					<source srcset="./static/images/cube_club.webp" type="image/webp">
+					<img src="./static/images/cube_club.png" alt="" width="84" height="84" loading="lazy">
+				</picture>
+				<div>
+					<h5><a href="https://github.com/tiroger/cube-club" target="_blank" rel="noopener noreferrer">Cube Club</a></h5>
+					<p>A Mac app that teaches kids to solve a Rubik's Cube, and reads a real one through the camera.</p>
+					<ul class="tech-stack" aria-label="Tech stack">
+						<li>Swift</li>
+						<li>WebKit</li>
+						<li>Apple Vision</li>
+						<li>Core Image</li>
+					</ul>
+				</div>
+			</article>
 		</div>
 		<hr>
 		<div id="onlinepresence">
