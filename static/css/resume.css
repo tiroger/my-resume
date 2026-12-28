@@ -827,6 +827,11 @@ color: #777;
 	margin: 1.5rem 0 2.25rem;
 }
 
+/* four cards: two by two, never three and a leftover */
+@media (min-width: 640px) {
+	.skill-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .skill-card {
 	padding: 1.25rem;
 	border: 1px solid var(--rule);

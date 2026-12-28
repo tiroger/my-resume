@@ -41,6 +41,19 @@
     "Data Analysis and Interpretation"
   ],
 
+  "mlengineering": [
+    "ML Engineering (MLOps)",
+    "Model Monitoring",
+    "scikit-learn / LightGBM / AutoGluon",
+    "Python",
+    "Docker",
+    "AWS",
+    "Terraform",
+    "SageMaker",
+    "Airflow",
+    "CI/CD (GitHub Actions)"
+  ],
+
   "programming": [
     "Python",
     "pandas / Polars / NumPy / SciPy",
