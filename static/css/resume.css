@@ -14,28 +14,6 @@
 }
 
 /*
- *  Bootstrap 3 replacements
- *  The page used to load Bootstrap 3 alongside Bootstrap 4. BS3 is gone; the only
- *  bit kept is the .label pill used by the skill cloud (skills.js).
- */
-
-.label {
-	display: inline;
-	padding: .2em .6em .3em;
-	font-size: 75%;
-	font-weight: 700;
-	line-height: 1;
-	color: #fff;
-	text-align: center;
-	white-space: nowrap;
-	vertical-align: baseline;
-	border: 1px solid #000;
-	border-radius: .25em;
-	position: relative;
-	top: -1px;
-}
-
-/*
  *  Timeline
  */
  body, html {
@@ -68,7 +46,6 @@
  }
 
  #name {
-   /* now the document's <h1>; must not inherit the decorative Lobster h1 rule */
    font-family: var(--font-body);
    font-size: 24px;
    font-weight: 300;
@@ -106,23 +83,6 @@
     margin-top: 50px;
     margin-bottom: 50px;
 } */
-
-h1 {
-    font-family: 'Lobster', cursive;
-    font-size: 4em;
-    margin-bottom: 10px;
-    font-weight: 700;
-
-}
-
-.section-display {
-	/* "ABOUT ME" used to be the page's <h1> purely for this look. It is an <h2>
-	   now (the name is the h1), so the decorative styling lives here instead. */
-	font-family: 'Lobster', cursive;
-	font-size: 4em;
-	margin-bottom: 10px;
-	font-weight: 700;
-}
 
 .summary-text {
 	/* was marked up as <h3> body text; same look, correct tag */
@@ -191,10 +151,6 @@ h4 {
     #timeline {
         overflow: none !important;
     }
-}
-
-.label-hover {
-    background-color: red !important;
 }
 
 /* (removed: #other h3 indent hack -- entries now use the .cv-entry rail) */
@@ -324,40 +280,12 @@ h4 {
  *  Body
  */
 
-#listofskills h4 {
-    display: flex;
-    flex-wrap: wrap;
-}
-
-#listofskills h4 span.label {
-    margin: 3px;
-}
-
 .subtitle {
   font-size: 24px
 }
 
 .skill-icon {
   font-size: 24px;
-}
-
-.label-skill {
-  font-family: var(--font-body);
-  font-size: 14px;
-  background-color: black;
-  display: inline-block;
-  vertical-align: middle;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  box-shadow: 0 0 1px rgba(0, 0, 0, 0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  -moz-osx-font-smoothing: grayscale;
-  position: relative;
-  -webkit-transition-property: color;
-  transition-property: color;
-  -webkit-transition-duration: 0.3s;
-  transition-duration: 0.3s;
 }
 
 /* .label-skillset {
@@ -930,7 +858,7 @@ color: #777;
 .skills-cloud-hint {
 	margin: 0 0 .6em;
 	font-size: .8em;
-	color: #999;
+	color: #6b6b6b;
 }
 
 /* the hint describes a hover interaction that does not exist on touch */
@@ -1151,7 +1079,9 @@ button:focus-visible {
 	align-self: flex-start;
 }
 
-.tech-stack {
+/* tag pills: each project's tech stack, and the skill cloud */
+.tech-stack,
+.skill-tags {
 	display: flex;
 	flex-wrap: wrap;
 	gap: .35rem;
@@ -1160,7 +1090,8 @@ button:focus-visible {
 	list-style: none;
 }
 
-.tech-stack li {
+.tech-stack li,
+.skill-tags li {
 	padding: .15em .6em;
 	border: 1px solid #d5e2f0;
 	border-radius: 999px;
@@ -1170,6 +1101,20 @@ button:focus-visible {
 	line-height: 1.5;
 }
 
+.skill-tags { gap: .5rem; margin-bottom: 1.5rem; }
+
+.skill-tags li {
+	padding: .25em .8em;
+	font-size: .875rem;
+	cursor: default;
+	transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+}
+
+.skill-tags li.is-lit {
+	border-color: #2f5f8f;
+	background: #2f5f8f;
+	color: #fff;
+}
 /*
  *  Strava totals  -- static/js/strava.js
  */
