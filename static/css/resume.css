@@ -1073,8 +1073,13 @@ button:focus-visible {
    height can push others into a different column. A grid keeps them in place. */
 .card-columns {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	grid-template-columns: minmax(0, 1fr);
 	gap: 1.5rem;
+}
+
+/* four projects: two by two, so no row is left with a single card */
+@media (min-width: 768px) {
+	.card-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .card-columns .card {
