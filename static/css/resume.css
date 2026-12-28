@@ -84,6 +84,14 @@
     margin-bottom: 50px;
 } */
 
+/* "ABOUT ME" is deliberately set apart from the other section headings */
+.section-display {
+	font-family: 'Lobster', cursive;
+	font-size: 4em;
+	margin-bottom: 10px;
+	font-weight: 700;
+}
+
 .summary-text {
 	/* was marked up as <h3> body text; same look, correct tag */
 	font-family: var(--font-body);
