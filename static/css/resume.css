@@ -1164,6 +1164,27 @@ button:focus-visible {
 	box-shadow: 0 4px 16px rgba(0, 0, 0, .07);
 }
 
+.tech-stack {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .35rem;
+	margin: .25rem 0 .75rem;
+	padding: 0;
+	list-style: none;
+}
+
+.tech-stack li::before { content: none; }
+
+.tech-stack li {
+	padding: .15em .6em;
+	border: 1px solid #d5e2f0;
+	border-radius: 999px;
+	background: #f1f6fb;
+	color: #2f5f8f;
+	font-size: .78rem;
+	line-height: 1.5;
+}
+
 .card .disclosure-panel.is-open {
 	margin-top: .5em;
 }
