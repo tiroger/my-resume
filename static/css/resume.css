@@ -201,7 +201,7 @@ h4 {
     .skill-card, .pub-card { border: 0; padding: 0; box-shadow: none; }
     /* a CV with 8 full abstracts is unusable on paper; !important because the
        screen rules for these come later in the file */
-    .disclosure-panel, .disclosure-toggle, .reader { display: none !important; }
+    .disclosure-panel, .disclosure-toggle { display: none !important; }
     .content {
         width: 100% !important;
     }
@@ -1001,13 +1001,48 @@ color: #777;
 }
 
 /*
- *  Reading panel  -- see static/js/disclosure.js
+ *  Expanding cards  -- see static/js/disclosure.js
  */
 
-/* the full text stays in the card as the source the panel copies from */
 .disclosure-panel { display: none; }
+.disclosure-panel.is-open { display: block; }
+
+/* the open card floats over the page while a placeholder holds its slot */
+.card-columns,
+.pub-grid { position: relative; }
+
+.card.is-raised,
+.pub-card.is-raised {
+	position: absolute;
+	z-index: 10;
+	align-self: start;
+	overflow: hidden;
+}
+
+/* :not() also outranks the cards' own :hover shadow */
+.card-columns > .is-raised:not(.is-closing),
+.pub-grid > .is-raised:not(.is-closing) { box-shadow: 0 18px 50px rgba(0, 41, 60, .28); }
+
+/* the rest of the group steps back */
+.card-columns > *,
+.pub-grid > * { transition: opacity .3s ease, box-shadow .3s ease, border-color .22s ease; }
+
+.card-columns:has(> .is-raised:not(.is-closing)) > :not(.is-raised),
+.pub-grid:has(> .is-raised:not(.is-closing)) > :not(.is-raised) { opacity: .4; }
+
+/* while the card's height animates, only the panel gives way */
+.is-raised .card-body { min-height: 0; }
+.is-raised .disclosure-panel { flex: 0 1 auto; min-height: 0; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+	.card-columns > *,
+	.pub-grid > * { transition: none; }
+}
 
 .disclosure-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: .4em;
 	margin: .6em 0 0;
 	padding: 0;
 	border: 0;
@@ -1017,91 +1052,27 @@ color: #777;
 	font-weight: 500;
 	color: var(--accent-dark);
 	cursor: pointer;
+	transition: color .2s ease;
 }
 
-.disclosure-toggle:hover { text-decoration: underline; }
-
-.reader {
-	width: min(46rem, calc(100% - 2rem));
-	max-height: calc(100% - 4rem);
-	padding: 0;
-	border: 0;
-	border-radius: 12px;
-	background: var(--surface);
-	color: #444;
-	box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
-	overflow-y: auto;
-	overscroll-behavior: contain;
+.disclosure-toggle::before {
+	content: "";
+	width: 0;
+	height: 0;
+	border-left: .38em solid currentColor;
+	border-top: .28em solid transparent;
+	border-bottom: .28em solid transparent;
+	transition: transform .25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.reader::backdrop { background: rgba(0, 41, 60, .45); }
-
-.reader[open] { animation: reader-in .18s ease-out; }
-
-@keyframes reader-in {
-	from { opacity: 0; transform: translateY(8px); }
+.disclosure-toggle.is-open::before {
+	transform: rotate(90deg);
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.reader[open] { animation: none; }
+.disclosure-toggle:hover,
+.disclosure-toggle:focus-visible {
+	color: #00293C;
 }
-
-.reader-content { padding: 2rem 2.25rem; }
-
-/* stays in reach while a long abstract scrolls */
-.reader-close {
-	position: sticky;
-	top: .75rem;
-	z-index: 1;
-	float: right;
-	width: 2.5rem;
-	height: 2.5rem;
-	margin: .75rem .75rem 0 0;
-	padding: 0;
-	border: 0;
-	border-radius: 50%;
-	background: #f1f3f5;
-	color: #444;
-	font-size: 1.5rem;
-	line-height: 1;
-	cursor: pointer;
-}
-
-.reader-close:hover { background: #e2e6ea; }
-
-.reader-title {
-	margin: 0 0 .6rem;
-	font-size: 1.4rem;
-	font-weight: 600;
-	line-height: 1.35;
-	color: #333;
-}
-
-.reader-text {
-	margin: 1rem 0 1.5rem;
-	font-size: 1rem;
-	line-height: 1.65;
-}
-
-.reader-text p { margin: 0; text-align: left; }
-
-.reader-links {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: .6rem 1.25rem;
-	margin: 0;
-	font-size: .95rem;
-}
-
-.reader-primary,
-.reader-primary:hover {
-	padding: .5em 1.1em;
-	border-radius: 6px;
-	background: #00293C;
-	color: #fff;
-}
-
 
 /* visible keyboard focus everywhere, without a permanent mouse outline */
 a:focus-visible,
@@ -1130,7 +1101,6 @@ button:focus-visible {
 	border: 1px solid var(--rule);
 	border-radius: 8px;
 	background: var(--surface);
-	transition: box-shadow .22s ease, border-color .22s ease;
 }
 
 .pub-card:hover {
@@ -1167,14 +1137,21 @@ button:focus-visible {
 	font-style: italic;
 }
 
-/* a three-line teaser; the full abstract opens in the reading panel */
+/* collapsed: a three-line teaser rather than a bare button */
 .pub-abstract {
 	display: block;
+	flex: none;
 	max-height: 4.6em;
 	margin-top: .7em;
 	overflow: hidden;
 	-webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 	        mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+.pub-abstract.is-open {
+	max-height: none;
+	-webkit-mask-image: none;
+	        mask-image: none;
 }
 
 .pub-abstract p {
@@ -1200,11 +1177,40 @@ button:focus-visible {
 .card {
 	border-radius: 8px;
 	overflow: hidden;
-	transition: box-shadow .22s ease;
 }
 
 .card:hover {
 	box-shadow: 0 4px 16px rgba(0, 0, 0, .07);
+}
+
+/* Bootstrap lays .card-columns out as text columns, where one card changing
+   height can push others into a different column. A grid keeps them in place. */
+.card-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 1.5rem;
+}
+
+.card-columns .card {
+	display: flex;
+	margin: 0;
+}
+
+.card > * { flex: none; }
+.card .card-img-top { display: block; }
+
+.card .card-body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+}
+
+.card .card-body > :not(.disclosure-panel),
+.pub-card > :not(.disclosure-panel) { flex: none; }
+
+.card .disclosure-toggle {
+	margin-top: auto;
+	align-self: flex-start;
 }
 
 .tech-stack {

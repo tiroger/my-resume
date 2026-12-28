@@ -1,126 +1,136 @@
 /*
- *  Reading panel
+ *  Expanding cards
  *
- *  "Read more" and "Read abstract" open the full text in one shared <dialog>.
- *  Expanding text inside a card made that card far taller than its neighbours:
- *  publications left a blank gap across the row, and project cards jumped
- *  between columns. With a dialog, nothing on the page moves.
+ *  "Read more" and "Read abstract" slide a card open over whatever is below it.
+ *  The open card is lifted out of the grid and an empty placeholder keeps its
+ *  slot, so nothing else on the page moves.
  *
- *  Markup contract, inside a .card or .pub-card:
- *      <button class="disclosure-toggle" aria-controls="PANEL_ID">Read more</button>
- *      <div id="PANEL_ID" class="disclosure-panel">...full text...</div>
+ *  Markup contract, inside a .card or .pub-card that is a direct child of its grid:
+ *      <div id="PANEL_ID" class="disclosure-panel">...</div>
+ *      <button class="disclosure-toggle" aria-controls="PANEL_ID"
+ *              aria-expanded="false"
+ *              data-label-collapsed="Read abstract"
+ *              data-label-expanded="Hide abstract">Read abstract</button>
  *
- *  The dialog is filled from the card itself, so there is no second copy of the
- *  content to maintain. A native modal <dialog> brings Escape to close, focus
- *  kept inside, and focus returned to the button afterwards. Clicks are handled
- *  by one delegated listener, so cards rendered later by D3 work too.
+ *  One card is open at a time. Its button, Escape, or a click anywhere else
+ *  closes it. Only the card's height is animated: the panel is the one part that
+ *  can shrink (see resume.css), so the button and footer ride the moving edge.
+ *  Clicks are handled by one delegated listener, so cards rendered later by D3
+ *  work without re-binding.
  */
 
 (function () {
 	"use strict";
 
-	var root = document.documentElement;
-	var dialog, content;
+	var DURATION = 320;
+	var current = null;   // { card, button, panel, slot, animation }
 
-	function el(tag, className, text) {
-		var node = document.createElement(tag);
-		if (className) { node.className = className; }
-		if (text) { node.textContent = text; }
-		return node;
+	function prefersReducedMotion() {
+		return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 	}
 
-	function link(source, className, text) {
-		var a = el("a", className, text);
-		a.href = source.href;
-		a.target = "_blank";
-		a.rel = "noopener noreferrer";
-		return a;
+	function height(node) { return node.getBoundingClientRect().height; }
+
+	function setButton(button, isOpen) {
+		button.setAttribute("aria-expanded", String(isOpen));
+		button.classList.toggle("is-open", isOpen);
+		button.textContent = isOpen ? button.dataset.labelExpanded : button.dataset.labelCollapsed;
 	}
 
-	function build() {
-		dialog = el("dialog", "reader");
-		dialog.setAttribute("aria-labelledby", "reader-title");
-
-		var close = el("button", "reader-close", "\u00d7");
-		close.type = "button";
-		close.setAttribute("aria-label", "Close");
-		close.addEventListener("click", function () { dialog.close(); });
-
-		content = el("div", "reader-content");
-		dialog.appendChild(close);
-		dialog.appendChild(content);
-
-		// .reader-content covers the whole box, so a click on the dialog element
-		// itself can only have landed on the backdrop
-		dialog.addEventListener("click", function (event) {
-			if (event.target === dialog) { dialog.close(); }
-		});
-		dialog.addEventListener("close", function () {
-			root.style.overflow = "";
-			root.style.paddingRight = "";
-		});
-		document.body.appendChild(dialog);
-	}
-
-	function fill(card, panel) {
-		content.textContent = "";
-
-		function copy(selector) {
-			var node = card.querySelector(selector);
-			if (node) { content.appendChild(node.cloneNode(true)); }
-		}
-
-		copy(".pub-journal");
-		var title = el("h3", "reader-title", card.querySelector(".card-title, .manuscript-title").textContent);
-		title.id = "reader-title";
-		content.appendChild(title);
-		copy(".pub-authors");
-		copy(".tech-stack");
-
-		var text = el("div", "reader-text");
-		Array.prototype.forEach.call(panel.childNodes, function (node) {
-			text.appendChild(node.cloneNode(true));
-		});
-		content.appendChild(text);
-
-		var links = el("p", "reader-links");
-		var paper = card.querySelector(".pub-citation");
-		if (paper) {
-			links.appendChild(link(paper, "reader-primary", "Read the paper"));
-			links.appendChild(el("span", "", paper.textContent));
-		} else {
-			links.appendChild(link(card.querySelector(".card-body a"), "reader-primary", "Open project"));
-			links.appendChild(link(card.querySelector(".card-footer a"), "", "View code"));
-		}
-		content.appendChild(links);
+	function slide(item, from, to, done) {
+		if (item.animation) { item.animation.cancel(); }
+		if (prefersReducedMotion() || from === to) { done(); return; }
+		item.animation = item.card.animate(
+			[{ height: from + "px" }, { height: to + "px" }],
+			{ duration: DURATION, easing: "cubic-bezier(0.3, 0, 0.1, 1)", fill: "forwards" }
+		);
+		item.animation.onfinish = done;
 	}
 
 	function open(button) {
 		var card = button.closest(".card, .pub-card");
 		var panel = document.getElementById(button.getAttribute("aria-controls"));
 		if (!card || !panel) { return; }
-		if (!dialog) { build(); }
 
-		fill(card, panel);
+		var grid = card.parentNode;
+		var box = card.getBoundingClientRect();
+		var gridBox = grid.getBoundingClientRect();
 
-		// stop the page scrolling behind the panel; the padding stands in for the
-		// scrollbar so the page doesn't shift sideways where scrollbars take space
-		var scrollbar = window.innerWidth - root.clientWidth;
-		root.style.overflow = "hidden";
-		if (scrollbar) { root.style.paddingRight = scrollbar + "px"; }
+		var slot = document.createElement("div");
+		slot.style.height = box.height + "px";
+		grid.insertBefore(slot, card);
 
-		dialog.showModal();
-		dialog.scrollTop = 0;
+		card.style.top = (box.top - gridBox.top) + "px";
+		card.style.left = (box.left - gridBox.left) + "px";
+		card.style.width = box.width + "px";
+		card.style.minHeight = box.height + "px";
+		card.classList.add("is-raised");
+		panel.classList.add("is-open");
+		setButton(button, true);
+
+		var item = current = { card: card, button: button, panel: panel, slot: slot, animation: null };
+		slide(item, box.height, height(card), function () {
+			// back to automatic height, so the card still fits if fonts load late
+			if (item.animation) { item.animation.cancel(); }
+		});
+	}
+
+	function settle(item) {
+		if (item.animation) { item.animation.cancel(); }
+		item.panel.classList.remove("is-open");
+		item.card.classList.remove("is-raised", "is-closing");
+		["top", "left", "width", "minHeight"].forEach(function (name) { item.card.style[name] = ""; });
+		item.slot.remove();
+	}
+
+	function close(instantly) {
+		var item = current;
+		if (!item) { return; }
+		current = null;
+
+		setButton(item.button, false);
+		if (instantly) { settle(item); return; }
+
+		item.card.classList.add("is-closing");
+
+		// closing from the end of a long abstract: bring the card back into view
+		if (item.slot.getBoundingClientRect().bottom < 80) {
+			item.slot.scrollIntoView({
+				block: "center",
+				behavior: prefersReducedMotion() ? "auto" : "smooth"
+			});
+		}
+		slide(item, height(item.card), height(item.slot), function () { settle(item); });
 	}
 
 	document.addEventListener("click", function (event) {
 		var button = event.target.closest(".disclosure-toggle");
-		if (button) { open(button); }
+		if (button) {
+			var wasOpen = current && current.button === button;
+			// a card still sliding shut has to land before it can open again
+			if (!wasOpen && button.closest(".is-closing")) { return; }
+			close();
+			if (!wasOpen) { open(button); }
+		} else if (current && !current.card.contains(event.target)) {
+			close();
+		}
 	});
 
-	// the button opens a dialog now; it no longer expands anything in place
-	Array.prototype.forEach.call(document.querySelectorAll(".disclosure-toggle"), function (button) {
-		button.removeAttribute("aria-expanded");
-		button.setAttribute("aria-haspopup", "dialog");
+	document.addEventListener("keydown", function (event) {
+		if (event.key === "Escape" && current) {
+			var button = current.button;
+			close();
+			button.focus({ preventScroll: true });
+		}
 	});
+
+	// the raised card is placed for the current column width; phones also fire
+	// resize when the address bar hides, which changes only the height
+	var pageWidth = window.innerWidth;
+	window.addEventListener("resize", function () {
+		if (window.innerWidth === pageWidth) { return; }
+		pageWidth = window.innerWidth;
+		close(true);
+	});
+	window.addEventListener("beforeprint", function () { close(true); });
 })();
