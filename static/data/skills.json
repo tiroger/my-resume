@@ -1,10 +1,18 @@
 {
   "_comment": [
-    "Keys must match the id of the corresponding heading in index.html so that",
-    "hovering a heading highlights that category's tags (static/js/skills.js).",
-    "A skill listed under several keys highlights from any of them.",
-    "'general' has no heading and simply renders without a hover source."
+    "Drawn as a nerve cell by static/js/skills.js. Keys must match the id of the",
+    "corresponding heading in index.html, so that hovering it picks out its part.",
+    "A skill listed under several keys is drawn once and listed under each.",
+    "'general' has no heading: those are the support cells under the drawing.",
+    "'_highlights' are the skills shown on phones before a group is opened."
   ],
+
+  "_highlights": {
+    "neuroscience": ["Alzheimer's Disease", "Gene Editing (RNAi, Viral Vectors)", "Experimental Design"],
+    "datascience": ["Predictive Modeling", "Time-Series Forecasting", "Bayesian Statistics"],
+    "mlengineering": ["AWS", "Terraform", "SageMaker"],
+    "programming": ["Python", "SQL", "JavaScript", "D3.js"]
+  },
 
   "neuroscience": [
     "CNS Disease Research",

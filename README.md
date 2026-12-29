@@ -27,7 +27,7 @@ Procfile                web: gunicorn app:app
 index.html              the whole page (Flask renders it as a template)
 static/css/resume.css   all custom styling; Bootstrap 4 comes from a CDN
 static/js/timeline.js   D3 career timeline + the Experience/Education sections
-static/js/skills.js     D3 skill-tag cloud
+static/js/skills.js     Other skills, drawn as a nerve cell
 static/js/publications.js  publication cards, from static/data/publications.json
 static/js/disclosure.js    cards that slide open over the page
 static/js/cycling.js       cycling widget in Online Presence
@@ -49,12 +49,14 @@ Career entries and skills are **data**, not markup:
   `glyph` is left over from the old entry icons and is ignored.
   Leave `enddate` as `""` for an ongoing role — the timeline reads that as
   "Present" and extends the scale to today.
-- `static/data/skills.json` — groups of skill names rendered as the tag cloud.
-  Each group key must match the `id` of its heading in `index.html`
-  (`neuroscience`, `datascience`, `programming`), which is what makes hovering a
-  heading highlight that group's tags. A skill may appear under several groups.
-  The `general` group has no heading and simply renders without a hover source.
-  Keys beginning with `_` are treated as comments and skipped.
+- `static/data/skills.json` — groups of skill names, drawn as a nerve cell:
+  neuroscience is the dendrites, data science the cell body, ML engineering the
+  axon, programming the terminals, and `general` the support cells. The drawing
+  adapts to the number of skills. Each key except `general` must match the `id`
+  of its heading in `index.html`, so that hovering the heading picks out its part.
+  A skill may appear under several groups: it is drawn once and listed under each.
+  `_highlights` picks the skills phones show before a group is opened.
+  Other keys beginning with `_` are treated as comments and skipped.
 
 Portfolio cards are still hand-written in `index.html`.
 
