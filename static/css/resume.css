@@ -918,13 +918,8 @@ color: #777;
 #listofskills .is-mlengineering { --part: var(--mlengineering); }
 #listofskills .is-programming { --part: var(--programming); }
 
-.nerve-hint {
-	margin: 0 0 1rem;
-	font-size: .85rem;
-	color: #6b6b6b;
-}
-
-.nerve.is-wide { position: relative; padding-top: 278px; }
+.nerve { position: relative; margin-top: .75rem; }
+.nerve.is-wide { padding-top: 284px; }
 
 .nerve button {
 	padding: 0;
@@ -945,45 +940,46 @@ color: #777;
 	text-underline-offset: 5px;
 }
 
-.nerve-name:hover,
-.nerve-name[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; }
+.nerve-name:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
 .nerve-cell {
 	position: absolute;
-	top: 36px;
+	top: 0;
 	left: 0;
 	overflow: visible;
 }
 
-.nerve svg { display: block; overflow: visible; }
+.is-wide .nerve-cell { top: 36px; }
 
-.nerve-branch,
-.nerve-axon { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.nerve-branch { stroke: var(--part); }
-.nerve-axon { stroke: #8a96a0; stroke-width: 5px; }
-.nerve-knob,
-.nerve-myelin,
-.nerve-soma > path { fill: var(--part); stroke: var(--part); stroke-width: 0; }
+.nerve-stop { stop-color: var(--part); }
+.nerve-skin { fill: url(#nerve-membrane); }
+.nerve-spines { fill: none; stroke: url(#nerve-membrane); stroke-width: 2.4px; stroke-linecap: round; }
+.nerve-shine { fill: #fff; opacity: .3; }
+.nerve-bulb .nerve-skin,
+.nerve-soma .nerve-skin { fill: var(--part); }
+.nerve-backing { fill: var(--surface); }
+.nerve-nucleus { fill: #35287a; }
+.nerve-nucleolus { fill: #a99be8; }
+.nerve-charge { opacity: 0; }
 
-.nerve-knob,
-.nerve-myelin,
-.nerve-soma > path { transition: fill .3s ease, stroke-width .3s ease; }
+.nerve-myelin { fill: var(--part); }
+.nerve-gloss { fill: #fff; opacity: .32; transform: translateY(-3px) scale(.78, .28); }
 
-.nerve-label { font-size: 14px; font-weight: 400; fill: #333; }
-.nerve-soma text { font-size: 16px; font-weight: 600; fill: #fff; }
-.nerve-level { fill: #7d69d6; }
-.nerve-hit { fill: transparent; }
+/* lit by a passing signal */
+.nerve-glow { fill: var(--spark); opacity: 0; transition: opacity .35s ease; }
+.is-lit > .nerve-glow { opacity: .95; transition-duration: .05s; }
+.nerve-signal { fill: none; stroke: #fffbe6; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
+.nerve-halo { stroke: var(--spark); stroke-width: 8px; opacity: .75; }
+.nerve-transmitter { fill: var(--programming); }
 
-.nerve-pulse { fill: var(--spark); stroke: #00293c; stroke-width: 1.5px; pointer-events: none; }
-.nerve-knob.is-lit,
-.nerve-myelin.is-lit { fill: var(--spark); stroke-width: 4px; transition-duration: .05s; }
-.nerve-soma.is-lit > path { stroke: var(--spark); stroke-width: 7px; transition-duration: .05s; }
+.nerve-label { font-size: 14px; font-weight: 400; fill: #333; transition: fill .3s ease; }
+.nerve-label.is-near,
+.nerve-label.is-lit { fill: var(--part); transition-duration: .08s; }
+.nerve-label.is-near { text-decoration: underline; text-underline-offset: 3px; }
+.nerve-hit { fill: transparent; cursor: pointer; }
 
-.nerve [class*="is-"] { transition: opacity .25s ease; }
-.nerve .nerve-knob,
-.nerve .nerve-myelin { transition: fill .3s ease, stroke-width .3s ease, opacity .25s ease; }
+.nerve [class*="is-"]:not(.nerve-label) { transition: opacity .25s ease; }
 .nerve.is-picking [class*="is-"]:not(.is-picked) { opacity: .2; }
-.nerve.is-picking .is-picked [class*="is-"] { opacity: 1; }
 
 .nerve-panel {
 	width: 440px;
@@ -992,12 +988,13 @@ color: #777;
 	line-height: 1.55;
 }
 
-.nerve-panel strong { font-size: .95rem; font-weight: 600; color: #333; }
+.nerve-panel strong { font-size: .95rem; font-weight: 600; }   /* skills.js sets the group's colour */
 .nerve-panel p { margin: 0; }
 
+/* the cell runs down the left of the rows */
 .nerve-row {
-	display: flex;
-	gap: .9rem;
+	display: block;
+	position: relative;
 	width: 100%;
 	min-height: 104px;
 	font-size: .9rem;
@@ -1005,23 +1002,9 @@ color: #777;
 	color: #555;
 }
 
-.nerve-art {
-	display: flex;
-	flex: none;
-	flex-direction: column;
-	align-items: center;
-	align-self: stretch;
-	width: 76px;
-}
-
-/* continues the cell past its drawing when a row's text is taller */
-.nerve-art > span { flex: 1; width: 5px; background: #8a96a0; }
-.nerve-row.is-neuroscience .nerve-art > span { width: 8px; background: var(--part); }
-.nerve-row.is-programming .nerve-art > span { background: none; }
-
-.nerve-words { flex: 1; min-width: 0; padding: .4rem 0 .6rem; }
-.nerve-words > * { display: block; }
-.nerve-words strong { font-size: 1rem; font-weight: 600; color: var(--part); }
+.nerve .nerve-row { padding: .4rem 0 .6rem 96px; }
+.nerve-row > * { display: block; }
+.nerve-row strong { font-size: 1rem; font-weight: 600; color: var(--part); }
 .nerve-more { color: #6b6b6b; text-decoration: underline; text-underline-offset: 3px; }
 
 .nerve-support { margin: .75rem 0 1rem; font-size: .875rem; }
@@ -1030,7 +1013,7 @@ color: #777;
 .nerve-paper { display: none; }
 
 @media print {
-	.nerve, .nerve-hint, .nerve-support { display: none; }
+	.nerve, .nerve-support { display: none; }
 	.nerve-paper {
 		display: grid;
 		grid-template-columns: 9rem minmax(0, 1fr);
