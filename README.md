@@ -31,6 +31,7 @@ static/js/skills.js     Other skills, drawn as a nerve cell
 static/js/publications.js  publication cards, from static/data/publications.json
 static/js/disclosure.js    cards that slide open over the page
 static/js/cycling.js       cycling widget in Online Presence
+static/js/dividers.js      section dividers, drawn as a voltage trace
 fetch_publications.py   regenerates publications.json from PubMed
 fetch_cycling.py        regenerates cycling.json from WindChaser
 publications.config.json which papers to fetch and which to display
