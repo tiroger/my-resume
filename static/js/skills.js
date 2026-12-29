@@ -11,7 +11,8 @@
  *  pointer; touching one sends a signal to the cell body, and a few in quick
  *  succession (or one click) make it fire down the axon to the terminals. Each
  *  group key must match the id of its heading in index.html, so that hovering
- *  the heading picks out its part of the cell.
+ *  the heading picks out its part of the cell. Caffeine makes neurons fire more,
+ *  so hovering or tapping "Making Coffee" sets off a quick burst.
  *
  *  Below WIDE px the cell runs down the page beside the text, one row per group.
  *  On paper a plain list replaces it. Keys starting with "_" are metadata.
@@ -22,6 +23,7 @@
 
 	var WIDE = 1110;                 // the drawing's own width; anything narrower gets rows
 	var INPUTS_TO_FIRE = 3;
+	var COFFEE = /coffee/i, SPIKES = 4, SPIKE_MS = 330;   // the skill that sets off a burst, and the burst
 	var LEAK_MS = 2500;              // a charged cell body forgets after this long
 	var REACH = 110, LEAN = 11;      // px: how near the pointer must be, and how far a tip bends
 	var PARTS = [
@@ -224,7 +226,8 @@
 	}
 
 	// Fire from one stage to the end: 0 dendrites, 1 cell body, 2 axon, 3 terminals.
-	// Nothing restarts it on the way, just as a real cell needs a moment to recover.
+	// Nothing restarts it on the way, just as a real cell needs a moment to recover,
+	// unless there is coffee.
 	function run(cell, stage, from) {
 		if (cell.firing || reducedMotion()) { return; }
 		cell.firing = true;
@@ -234,6 +237,23 @@
 			if (i >= cell.stages.length) { cell.firing = false; return; }
 			cell.stages[i](function () { next(i + 1); }, skip);
 		})(stage, from);
+	}
+
+	function caffeinate(cell) {
+		if (reducedMotion()) { return; }
+		cell.firing = true;
+		var turn = cell.turn = (cell.turn || 0) + 1;
+		d3.range(SPIKES).forEach(function (n) {
+			window.setTimeout(function () {
+				if (cell.turn !== turn) { return; }
+				if (cell.twitch) { cell.twitch(); }
+				(function next(i) {
+					if (cell.turn !== turn) { return; }
+					if (i < cell.stages.length) { cell.stages[i](function () { next(i + 1); }); }
+					else if (n === SPIKES - 1) { cell.firing = false; }
+				})(n ? 1 : 0);                     // the dendrites only start it off
+			}, n ? 350 + n * SPIKE_MS : 0);
+		});
 	}
 
 	/* ---- the cell, wide ---- */
@@ -397,6 +417,13 @@
 		}
 		svg.on("pointermove", function () { follow(d3.mouse(this)); })
 			.on("pointerleave", function () { follow(null); });
+		cell.twitch = function () {
+			tips.concat(ends).forEach(function (tip) {
+				tip.speed[0] += (Math.random() - 0.5) * 5;
+				tip.speed[1] += (Math.random() - 0.5) * 5;
+			});
+			follow(pointer);
+		};
 
 		/* inputs charge the cell body until it fires */
 		var charge = 0, leak = null;
@@ -581,7 +608,12 @@
 		if (groups.general) {
 			var support = section.append("p").attr("class", "nerve-support");
 			support.append("strong").text("Support cells");
-			support.append("span").text(" " + sentence(groups.general));
+			var list = support.append("span");
+			sentence(groups.general.map(function (skill) { return "\n" + skill + "\n"; }))
+				.split("\n").forEach(function (text, i) {
+					if (i % 2 && COFFEE.test(text)) { brew(list, text); }
+					else { list.node().appendChild(document.createTextNode(i ? text : " ")); }
+				});
 		}
 
 		/* on paper: every group in full */
@@ -590,6 +622,22 @@
 			paper.append("dt").text(part.name);
 			paper.append("dd").text(sentence(groups[part.key]));
 		});
+
+		function brew(line, text) {
+			var coffee = line.append("span").attr("class", "nerve-coffee").text(text), cooling = null;
+			var cup = coffee.append("svg").attr("class", "nerve-cup").attr("aria-hidden", "true")
+				.attr("width", 20).attr("height", 21).attr("viewBox", "0 0 20 21");
+			cup.append("path").attr("d", "M3 11h11v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM14 12h1.500a2 2 0 0 1 0 4H14");
+			[5.5, 8.5, 11.5].forEach(function (x) {
+				cup.append("path").attr("class", "nerve-steam").attr("d", "M" + x + " 9c-2-2 2-3 0-5s1-2 0-3");
+			});
+			coffee.on("pointerenter", function () {
+				if (cooling) { return; }
+				coffee.classed("is-hot", true);
+				caffeinate(cell);
+				cooling = window.setTimeout(function () { cooling = null; coffee.classed("is-hot", false); }, 2800);
+			});
+		}
 
 		var wide = null, cell = null, show = null, redraw = null, selected = "datascience";
 

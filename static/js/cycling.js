@@ -4,6 +4,7 @@
  *  A wheel rolls over mountains made of riding: across is miles, up is feet
  *  climbed. This year has a mountain per month, with last year as a faint line;
  *  "All years" has a mountain per year. The wheel's spokes are the days ridden.
+ *  The rider by the heading pedals along; hovering or tapping there rides again.
  *
  *  Data is static/data/cycling.json, written by fetch_cycling.py. If the file is
  *  missing the section stays empty, heading included.
@@ -104,6 +105,45 @@
 		return paths;
 	}
 
+	/* ---- rider ---- */
+
+	// A small bike and rider beside the heading. Returns a function that poses
+	// them for a wheel turned by so many degrees on a slope of so many degrees.
+	function drawRider(heading) {
+		var LEG = 8.2, CRANK = 3, hip = [16.5, 13], axle = [19.5, 25.5];
+		var bike = heading.append("svg").attr("class", "cycling-rider").attr("aria-hidden", "true")
+			.attr("width", 44).attr("height", 34).attr("viewBox", "0 0 44 34").append("g");
+
+		function line(kind, d) { return bike.append("path").attr("class", "is-" + kind).attr("d", d); }
+		var far = line("far", "");
+		var wheels = [9, 34].map(function (x) {
+			var place = bike.append("g").attr("transform", "translate(" + x + " 25)");
+			place.append("circle").attr("r", 7.5);
+			return place.append("path").attr("class", "is-spokes").attr("d", "M0-7V7M-6.1-3.5 6.1 3.5M-6.1 3.5 6.1-3.5");
+		});
+		line("frame", "M9 25 17 16 19.500 25.500zM17 16H30L19.500 25.500M34 25 30 13.500h2.500M16.200 14.500 17 16M14 14.500h4.500");
+		var near = line("body", "");
+		line("body", "M16.500 13 24.500 6.500 26 11.500 31 13");
+		bike.append("circle").attr("class", "is-head").attr("cx", 28.3).attr("cy", 3.8).attr("r", 2.7);
+
+		// hip to knee to pedal, the knee always in front
+		function leg(angle) {
+			var foot = [axle[0] + CRANK * Math.cos(angle), axle[1] + CRANK * Math.sin(angle)];
+			var dx = foot[0] - hip[0], dy = foot[1] - hip[1], reach = Math.sqrt(dx * dx + dy * dy);
+			var bend = Math.sqrt(Math.max(0, LEG * LEG - reach * reach / 4)) / reach;
+			return "M" + hip + "L" + (hip[0] + dx / 2 + dy * bend).toFixed(2) + " " +
+				(hip[1] + dy / 2 - dx * bend).toFixed(2) + "L" + foot[0].toFixed(2) + " " + foot[1].toFixed(2);
+		}
+
+		return function (turn, slope) {
+			var angle = turn / 2 * Math.PI / 180 + 0.4;    // two turns of the wheel to one of the pedals
+			near.attr("d", leg(angle));
+			far.attr("d", leg(angle + Math.PI));
+			wheels.forEach(function (wheel) { wheel.attr("transform", "rotate(" + turn.toFixed(1) + ")"); });
+			bike.attr("transform", "rotate(" + (-slope).toFixed(1) + " 21 32)");
+		};
+	}
+
 	/* ---- widget ---- */
 
 	function Widget(host, data) {
@@ -121,7 +161,9 @@
 
 		var showAll = false, frame = null, scene = null;
 
-		host.append("h3").attr("class", "cycling-heading").text("On the bike");
+		var heading = host.append("h3").attr("class", "cycling-heading").append("span").text("On the bike");
+		var pose = drawRider(heading);
+		heading.on("pointerenter", function () { if (!frame) { roll(); } });
 		var head = host.append("div").attr("class", "cycling-head");
 		var totals = head.append("p").attr("class", "cycling-totals");
 		var toggle = head.append("div")
@@ -282,16 +324,24 @@
 			s.clip.attr("width", t === 1 ? s.width : at);
 			s.wheel.attr("transform", "translate(" + at.toFixed(1) + " " +
 				restOn(s.land, at, s.r, s.base - 1).toFixed(1) + ") rotate(" + turn.toFixed(1) + ")");
+			var i = Math.round(at / STEP), rise = (s.land[i + 4] || 0) - (s.land[i - 4] || 0);
+			var slope = Math.atan(rise / (8 * STEP)) * 180 / Math.PI;
+			pose(turn, slope * 0.35 * Math.min(1, (1 - t) * 6));   // level again by the time it stops
 			s.months.style("opacity", function (d) { return d.x < at - s.r - 12 ? 1 : 0; });
 		}
 
-		function settle() {
+		function halt() {
 			window.cancelAnimationFrame(frame);
+			frame = null;
+		}
+
+		function settle() {
+			halt();
 			place(1);
 		}
 
 		function roll() {
-			window.cancelAnimationFrame(frame);
+			halt();
 			if (reducedMotion()) { place(1); return; }
 			var began = null;
 			place(0);
@@ -299,7 +349,7 @@
 				if (began === null) { began = now; }
 				var t = Math.min(1, (now - began) / ROLL_MS);
 				place(t);
-				if (t < 1) { frame = window.requestAnimationFrame(tick); }
+				frame = t < 1 ? window.requestAnimationFrame(tick) : null;
 			});
 		}
 
@@ -320,7 +370,7 @@
 		// phones also fire resize when the address bar hides, which changes only the height
 		window.addEventListener("resize", function () {
 			if (Math.floor(host.node().getBoundingClientRect().width) === scene.width) { return; }
-			window.cancelAnimationFrame(frame);
+			halt();
 			draw();
 		});
 	}

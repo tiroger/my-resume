@@ -1010,6 +1010,42 @@ color: #777;
 .nerve-support { margin: .75rem 0 1rem; font-size: .875rem; }
 .nerve-support strong { font-weight: 600; color: #333; }
 
+/* the easter egg: a cup appears and the cell gets the jitters */
+.nerve-coffee {
+	position: relative;
+	padding-right: 26px;   /* room for the cup */
+	white-space: nowrap;
+	transition: color .6s ease;
+}
+.nerve-coffee.is-hot { color: #7a4a21; }
+.nerve-cup {
+	position: absolute;
+	right: 0;
+	bottom: 1px;
+	fill: none;
+	stroke: #7a4a21;
+	stroke-width: 1.4px;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	opacity: 0;
+	transition: opacity .6s ease;
+}
+.is-hot .nerve-cup { opacity: 1; }
+.nerve-steam { stroke: #a58a72; stroke-width: 1.2px; opacity: 0; }
+.is-hot .nerve-steam { animation: nerve-steam 1.3s ease-out .2s 2; }
+.is-hot .nerve-steam:nth-child(3) { animation-delay: .4s; }
+.is-hot .nerve-steam:nth-child(4) { animation-delay: .6s; }
+
+@keyframes nerve-steam {
+	from { opacity: 0; transform: translateY(3px); }
+	40% { opacity: 1; }
+	to { opacity: 0; transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.is-hot .nerve-steam { animation: none; opacity: 1; }
+}
+
 .nerve-paper { display: none; }
 
 @media print {
@@ -1322,6 +1358,22 @@ button:focus-visible {
 	font-weight: 600;
 	color: #333;
 }
+
+/* the rider, who pedals whenever the wheel below rolls */
+.cycling-rider {
+	margin: -12px 0 -6px 8px;
+	vertical-align: middle;
+	overflow: visible;
+	fill: none;
+	stroke: var(--ink);
+	stroke-width: 1.4px;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.cycling-rider .is-spokes { stroke-width: .6px; }
+.cycling-rider .is-body { stroke: var(--outdoor); stroke-width: 2.2px; }
+.cycling-rider .is-far { stroke: #8fc0cf; stroke-width: 2px; }
+.cycling-rider .is-head { fill: var(--outdoor); stroke: none; }
 
 .cycling-head {
 	position: relative;
