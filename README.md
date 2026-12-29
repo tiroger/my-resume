@@ -30,9 +30,9 @@ static/js/timeline.js   D3 career timeline + the Experience/Education sections
 static/js/skills.js     D3 skill-tag cloud
 static/js/publications.js  publication cards, from static/data/publications.json
 static/js/disclosure.js    cards that slide open over the page
-static/js/strava.js        cycling totals block in Online Presence
+static/js/cycling.js       cycling widget in Online Presence
 fetch_publications.py   regenerates publications.json from PubMed
-fetch_strava.py         regenerates strava.json from the Strava API
+fetch_cycling.py        regenerates cycling.json from WindChaser
 publications.config.json which papers to fetch and which to display
 static/data/*.json      the CV content — edit these, not the markup
 static/images/          every image the page uses
@@ -92,34 +92,22 @@ Heroku still serves the same page at <https://www.thecyclingscientist.com/>. It
 builds from the GitHub repo too, so **pushing to `master` redeploys both
 sites**. Verify locally first.
 
+## Cycling widget
 
-## Strava
-
-The Strava profile widget the page used to embed stopped working on 2026-01-20,
-when Strava broke embedded widgets site-wide. Club widgets were restored a month
-later; the athlete-level ones (`activity-summary`, `latest-rides`) were not, and
-still redirect to a login page with `x-frame-options: SAMEORIGIN`, so browsers
-refuse to frame them. Strava published no deprecation notice, so the original
-iframe is kept commented out in `index.html` in case it comes back.
-
-In its place, `fetch_strava.py` pulls totals from the documented API at build
-time:
+`static/data/cycling.json` holds one row per riding day since 2012: miles
+outdoors and indoors, number of rides, and feet climbed. Do not hand-edit it:
 
 ```sh
-export STRAVA_CLIENT_ID=... STRAVA_CLIENT_SECRET=... STRAVA_REFRESH_TOKEN=...
-python3 fetch_strava.py --check    # print totals, write nothing
-python3 fetch_strava.py            # write static/data/strava.json
+python3 fetch_cycling.py --check   # print the totals, write nothing
+python3 fetch_cycling.py           # rewrite static/data/cycling.json
 ```
 
-Credentials are read from the environment or a local `.env` (gitignored) and
-never reach the browser — the committed JSON holds only aggregate totals. The
-same variables under the bare names `CLIENT_ID` / `CLIENT_SECRET` /
-`REFRESH_TOKEN` (as used by the my-strava project) are accepted as a fallback.
+The rides come from [WindChaser](https://windchaser.io/training), which syncs
+them from Strava, so no Strava credentials are needed. The script reads the
+activity list out of that page; if the page's format changes, it stops with an
+error and leaves the existing file alone. Only daily totals are kept, never
+activity names, times or routes.
 
-Only totals are fetched, never activity names or GPS traces: activity titles
-routinely leak home and workplace locations.
-
-If `static/data/strava.json` does not exist the block simply does not render.
-
-**Strava rotates refresh tokens.** If a run reports a new one, update the
-environment variable or the next run will fail.
+The widget is a snapshot: it counts the year up to the day the script last ran,
+and compares it with last year up to the same date. Re-run the script and push
+to bring it up to date. If the file does not exist the widget does not render.
