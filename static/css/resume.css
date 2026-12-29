@@ -1202,68 +1202,130 @@ button:focus-visible {
 	background: #2f5f8f;
 	color: #fff;
 }
+
 /*
- *  Strava totals  -- static/js/strava.js
+ *  Cycling widget  -- static/js/cycling.js
  */
 
-#strava-stats:empty {
-	display: none;
+#cycling {
+	--outdoor: #00789a;
+	--indoor: #d97706;
+	--last-year: #8fa6b5;
+	--ink: #00293C;
 }
 
-.strava-heading {
-	margin: 1.4rem 0 .6rem;
+.cycling-heading {
+	margin: 1rem 0 .5rem;
 	font-size: 1em;
 	font-weight: 600;
 	color: #333;
 }
 
-.strava-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-	gap: .9rem;
-	max-width: 620px;
-}
-
-.strava-stat {
+.cycling-head {
+	position: relative;
+	z-index: 1;   /* keeps the toggle clickable where the road slides under it */
 	display: flex;
-	flex-direction: column;
-	padding: .85rem 1rem;
-	border: 1px solid var(--rule);
-	border-radius: 8px;
-	background: var(--surface);
-	transition: border-color .22s ease, box-shadow .22s ease;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: .75rem 1.5rem;
 }
 
-.strava-stat:hover {
-	border-color: #d8d8d8;
-	box-shadow: 0 4px 16px rgba(0, 0, 0, .07);
+.cycling-totals {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.1rem;
+	margin: 0;
+	color: var(--ink);
+	line-height: 1.15;
 }
 
-.strava-stat-label {
-	font-size: .68em;
-	font-weight: 700;
-	letter-spacing: .07em;
-	text-transform: uppercase;
-	color: #999;
-}
-
-.strava-stat-value {
-	margin: .15em 0 .1em;
-	font-size: 1.45em;
+.cycling-totals strong {
+	font-size: 2.1rem;
 	font-weight: 600;
-	color: #fc4c02;   /* Strava orange */
-	font-variant-numeric: tabular-nums;
+	letter-spacing: -.02em;
 }
 
-.strava-stat-sub {
-	font-size: .78em;
-	color: #777;
+.cycling-figure { white-space: nowrap; }
+
+.cycling-toggle {
+	display: flex;
+	padding: 3px;
+	border: 1px solid #d5e2f0;
+	border-radius: 999px;
 }
 
-.strava-note {
-	margin: .6em 0 0;
-	font-size: .75em;
-	color: #999;
+.cycling-toggle button {
+	min-height: 38px;
+	padding: 0 1rem;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	font-size: .875rem;
+	color: #2f5f8f;
+	cursor: pointer;
+	transition: background-color .25s ease, color .25s ease;
+}
+
+.cycling-toggle button[aria-pressed="true"] {
+	background: var(--ink);
+	color: #fff;
+}
+
+.cycling-toggle button:focus-visible { border-radius: 999px; }
+
+/* The drawing leaves room for the wheel to cross the highest peak. Most of that
+   is empty, so it tucks under the header. */
+.cycling-road { display: block; margin-top: -40px; }
+.cycling-road text { font-size: 13px; font-weight: 400; fill: #5a6670; }
+
+.cycling-ahead { stroke: #dfe5e9; stroke-width: 4; stroke-linecap: round; }
+.cycling-land { fill: #dce8f0; }
+.cycling-ridge { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.cycling-before { fill: none; stroke: var(--last-year); stroke-width: 1.75; stroke-linejoin: round; }
+.cycling-ticks { stroke: #5a6670; }
+.cycling-hit { fill: transparent; }
+
+/* the white edge keeps a label readable where last year's line crosses it */
+.cycling-month { stroke: #fff; stroke-width: 5; paint-order: stroke; pointer-events: none; }
+
+.cycling-earth path { stroke: #5a6670; }
+.cycling-earth circle { fill: #fff; stroke: var(--indoor); stroke-width: 3; }
+.cycling-road .cycling-earth text { fill: var(--ink); }
+
+.cycling-wheel { pointer-events: none; }
+.cycling-rim { fill: #fff; stroke: var(--ink); stroke-width: 4; }
+.cycling-hub { fill: var(--ink); }
+.cycling-spoke { fill: none; stroke-width: 1.3; }
+.cycling-wheel.is-all .cycling-spoke { stroke-width: .9; }
+.cycling-spoke.is-out { stroke: var(--outdoor); }
+.cycling-spoke.is-in { stroke: var(--indoor); }
+.cycling-spoke.is-before { stroke: #c9d3da; }
+
+.cycling-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .2rem 1.25rem;
+	margin: .6rem 0 0;
+	font-size: .85rem;
+	font-weight: 400;
+	color: #5a6670;
+}
+
+.cycling-key {
+	display: inline-block;
+	width: 16px;
+	height: 4px;
+	margin-right: .5rem;
+	vertical-align: middle;
+}
+
+.cycling-key.is-out { background: var(--outdoor); }
+.cycling-key.is-in { background: var(--indoor); }
+.cycling-key.is-before { height: 2px; background: var(--last-year); }
+
+@media print {
+	.cycling-toggle { display: none; }
 }
 
 /*
@@ -1296,5 +1358,13 @@ button:focus-visible {
 
 	/* gridlines are too close here for a label on each */
 	#timeline .tick:nth-child(even) span { display: none; }
+
+	.cycling-totals strong { font-size: 1.75rem; }
+	.cycling-road { margin-top: -24px; }
+	.cycling-ridge { stroke-width: 2; }
+	.cycling-before { stroke-width: 1.25; }
+	.cycling-rim { stroke-width: 3; }
+	.cycling-spoke { stroke-width: 1; }
+	.cycling-wheel.is-all .cycling-spoke { stroke-width: .7; }
 
 }
