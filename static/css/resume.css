@@ -24,11 +24,11 @@
  	font-weight: 300;
  	width: 100% !important;
  	height: 100% !important;
-  margin-top: 50px;
-  margin-bottom: 50px;
   /* text-align: justify;
   text-justify: inter-word; */
  }
+
+ body { margin-top: 50px; }
 
  #contactbox {
      padding: 10px 20px 10px 20px;
@@ -88,6 +88,7 @@
 .section-display {
 	font-family: 'Lobster', cursive;
 	font-size: 4em;
+	margin-top: 0;
 	margin-bottom: 10px;
 	font-weight: 700;
 }
@@ -104,8 +105,8 @@ h2 {
     font-family: var(--font-body);
     font-weight: lighter;
     font-size: 2em;
-    margin-top: 20px;
-    margin-bottom: 1em;
+    margin-top: .5rem;
+    margin-bottom: .75rem;
 }
 
 h3 {
@@ -119,7 +120,7 @@ h4 {
     font-family: var(--font-body);
     font-weight: lighter;
     font-size: 1.1em;
-    margin-top: 1em;
+    margin-top: 0;
 }
 
 #summary {
@@ -310,10 +311,19 @@ a.top {
 }
 
 footer {
-    margin-top: 25px;
+    padding-bottom: 1.25rem;
     color: #555;
     font-size: 0.8em;
 }
+
+/* left-aligned: the floating Top button sits over the right-hand end */
+footer > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.5rem;
+}
+
+footer p { margin: 0; }
 
 #onlinepresence img {
     background-color: white;
@@ -747,7 +757,7 @@ color: #777;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	column-gap: 1.5rem;
-	margin-bottom: 2.5rem;
+	margin-bottom: 1.5rem;
 	border-radius: 2px;
 	transition: background-color .9s ease, box-shadow .9s ease;
 }
@@ -785,8 +795,8 @@ color: #777;
 }
 
 .cv-org {
-	margin: .1rem 0 .9rem;
-	padding-bottom: .6rem;
+	margin: .1rem 0 .6rem;
+	padding-bottom: .4rem;
 	border-bottom: 1px solid var(--rule);
 	font-size: .95rem;
 	color: var(--accent-dark);
@@ -823,8 +833,8 @@ color: #777;
 .skill-cards {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-	gap: 1.5rem;
-	margin: 1.5rem 0 2.25rem;
+	gap: 1rem;
+	margin: 0 0 1.25rem;
 }
 
 /* four cards: two by two, never three and a leftover */
@@ -833,7 +843,12 @@ color: #777;
 }
 
 .skill-card {
-	padding: 1.25rem;
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr);   /* icon beside the heading */
+	column-gap: .75rem;
+	align-items: center;
+	align-content: start;
+	padding: 1rem 1.25rem;
 	border: 1px solid var(--rule);
 	border-radius: 8px;
 	background: var(--surface);
@@ -847,19 +862,16 @@ color: #777;
 	box-shadow: 0 4px 16px rgba(0, 0, 0, .07);
 }
 
-.skill-icon {
-	display: block;
-	margin-bottom: .5rem;
-}
+.skill-icon { display: block; }
 
 /* .subtitle is the hover target skills.js binds to (id = skills.json group) */
 .skill-card .subtitle {
-	margin: 0 0 .6em;
+	justify-self: start;
+	margin: 0;
 	font-size: 1.15em;
 	font-weight: 600;
 	color: #333;
 	border-bottom: 2px solid transparent;
-	display: inline-block;
 	transition: color .2s ease, border-color .2s ease;
 }
 
@@ -869,7 +881,8 @@ color: #777;
 }
 
 .skill-card .skill-description {
-	margin: 0;
+	grid-column: 1 / -1;
+	margin: .5rem 0 0;
 	font-size: .9em;
 	line-height: 1.6;
 	color: #666;
@@ -981,14 +994,14 @@ button:focus-visible {
 .pub-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-	gap: 1.5rem;
-	margin: 1.5rem 0 2rem;
+	gap: 1rem;
+	margin: 0 0 1rem;
 }
 
 .pub-card {
 	display: flex;
 	flex-direction: column;
-	padding: 1.15rem 1.25rem;
+	padding: 1rem 1.25rem;
 	border: 1px solid var(--rule);
 	border-radius: 8px;
 	background: var(--surface);
@@ -1028,22 +1041,7 @@ button:focus-visible {
 	font-style: italic;
 }
 
-/* collapsed: a three-line teaser rather than a bare button */
-.pub-abstract {
-	display: block;
-	flex: none;
-	max-height: 4.6em;
-	margin-top: .7em;
-	overflow: hidden;
-	-webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-	        mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-}
-
-.pub-abstract.is-open {
-	max-height: none;
-	-webkit-mask-image: none;
-	        mask-image: none;
-}
+.pub-abstract { margin-top: .7em; }
 
 .pub-abstract p {
 	margin: 0;
@@ -1088,7 +1086,7 @@ button:focus-visible {
 }
 
 /* Other projects: compact cards under the main ones */
-.other-projects-title { margin: 2.75rem 0 1rem; }
+.other-projects-title { margin: 1.5rem 0 .75rem; }
 
 .other-projects {
 	display: grid;
@@ -1188,10 +1186,10 @@ button:focus-visible {
 	line-height: 1.5;
 }
 
-.skill-tags { gap: .5rem; margin-bottom: 1.5rem; }
+.skill-tags { gap: .4rem; margin-bottom: 1rem; }
 
 .skill-tags li {
-	padding: .25em .8em;
+	padding: .15em .7em;
 	font-size: .875rem;
 	cursor: default;
 	transition: background-color .25s ease, border-color .25s ease, color .25s ease;
@@ -1326,6 +1324,9 @@ button:focus-visible {
 
 @media print {
 	.cycling-toggle { display: none; }
+	/* drawn at screen width: scale it to the paper */
+	.cycling-road { width: 100%; height: auto; }
+	.cycling-key { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 /*
@@ -1334,7 +1335,13 @@ button:focus-visible {
  *  floated header and two-column publication grid overflowed on phones.
  */
 @media (max-width: 767px) {
-	body, html { margin-top: 20px; margin-bottom: 20px; }
+	body { margin-top: 20px; }
+
+	/* only needed where the header floats beside ABOUT ME */
+	.section-display + br { display: none; }
+
+	/* keeps the last line below the floating Top button */
+	footer { padding-bottom: 0; }
 
 	#headshot, #contactbox {
 		float: none;
