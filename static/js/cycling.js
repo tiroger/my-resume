@@ -104,17 +104,6 @@
 		return paths;
 	}
 
-	/* ---- labels ---- */
-
-	// Keep the labels that fit, most important first
-	function thin(labels, gap) {
-		var kept = [];
-		labels.forEach(function (l) {
-			if (kept.every(function (k) { return Math.abs(k.x - l.x) >= gap; })) { kept.push(l); }
-		});
-		return kept;
-	}
-
 	/* ---- widget ---- */
 
 	function Widget(host, data) {
@@ -175,9 +164,9 @@
 				? lay(years.map(function (y) { return { label: String(y), rows: rowsOf(y) }; }))
 				: byMonth(current);
 			var before = showAll ? [] : byMonth(previous);
-			var longest = showAll ? total : d3.max(years, function (y) { return miles(rowsOf(y)); });
+			var longest = showAll ? total : Math.max(total, miles(previous));
 
-			var x = d3.scale.linear().domain([0, longest]).range([pad, width - pad]);
+			var x = d3.scale.linear().domain([0, longest || 1]).range([pad, width - pad]);
 			var y = d3.scale.linear().range([0, peak])
 				.domain([0, d3.max(mountains.concat(before), function (m) { return m.feet; }) || 1]);
 
@@ -220,12 +209,10 @@
 					.attr("d", ridge(heights(before, x, y, width), pad, stop, base));
 			}
 
-			/* along the road: totals of other years, or the years themselves */
+			/* along the road: where last year ended, or the years themselves */
 			var marks = showAll
 				? mountains.map(function (m) { return { x: x(m.end) }; })
-				: years.slice(0, -1).map(function (yr) {
-					return { x: x(miles(rowsOf(yr))), label: String(yr), miles: miles(rowsOf(yr)) };
-				});
+				: previous.length ? [{ x: x(miles(previous)), label: lastYear + " total" }] : [];
 			svg.append("path").attr("class", "cycling-ticks").attr("d", marks.map(function (m) {
 				return "M" + m.x.toFixed(1) + " " + (base + 5) + "v7";
 			}).join(""));
@@ -235,10 +222,7 @@
 					.map(function (m) {
 						return { x: (x(m.start) + x(m.end)) / 2, label: small ? "\u2019" + m.label.slice(2) : m.label };
 					})
-				: thin(marks.slice().sort(function (a, b) {
-					// last year first, then the biggest years
-					return (b.label === String(lastYear)) - (a.label === String(lastYear)) || b.miles - a.miles;
-				}), 42);
+				: marks;
 			svg.selectAll("text.cycling-year").data(names).enter().append("text")
 				.attr("class", "cycling-year").attr("text-anchor", "middle")
 				.attr("x", function (d) { return d.x; }).attr("y", base + 27)
