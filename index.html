@@ -176,6 +176,11 @@
 					<li>ECharts</li>
 					<li>Python</li>
 					<li>AWS Lambda</li>
+					<li>SQS</li>
+					<li>EventBridge</li>
+					<li>S3</li>
+					<li>Amplify</li>
+					<li>Route 53</li>
 					<li>Amazon Bedrock</li>
 					<li>Claude</li>
 					<li>Terraform</li>
@@ -186,12 +191,13 @@
 					<ul>
 						<li>Best riding window for each segment, with an animated wind map</li>
 						<li>Route planner comparing every start hour of the week</li>
-						<li>Ride times predicted from physics and models fitted to my own rides</li>
+						<li>Ride times predicted from physics and backtested models, refitted daily to my own rides</li>
 						<li>Training history since 2012: load, fitness, power and VO2max</li>
 						<li>Route heatmap, activity log and year in review</li>
 						<li>Written briefings by Claude on Amazon Bedrock</li>
-						<li>New rides sync automatically through a serverless AWS pipeline</li>
-						<li>AWS infrastructure defined in Terraform and deployed through GitHub Actions</li>
+						<li>New rides sync automatically through EventBridge, SQS, Lambda and S3</li>
+						<li>Hosted on Amplify with Route 53, WAF and CloudWatch</li>
+						<li>Infrastructure defined in Terraform and deployed through GitHub Actions</li>
 					</ul>
 				</div>
 				<button class="disclosure-toggle" type="button" aria-controls="park" aria-expanded="false" data-label-collapsed="Read more" data-label-expanded="Show less">Read more</button>
