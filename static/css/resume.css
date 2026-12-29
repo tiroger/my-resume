@@ -131,12 +131,25 @@ h4 {
   font-size: 1em
 } */
 
-@media all {
-    .page-break { display: none; }
+/* Bootstrap's print styles ask for A3 paper; use whatever is in the printer */
+@page {
+    size: auto;
+    margin: .5in;
 }
 
 @media print {
-    .page-break { display: block; page-break-before: always; }
+    body { margin-top: 0; }
+
+    /* sections follow one another; only headings and cards refuse to split */
+    h2, h3, h4, h5, .cv-role, .cv-dates, .cv-org { break-after: avoid; }
+    .skill-card, .pub-card, .card, #timeline, #cycling, .description li { break-inside: avoid; }
+    p, li { orphans: 2; widows: 2; }
+
+    .card .card-img-top { height: 180px; object-fit: cover; object-position: center 25%; }
+    .skills-cloud-hint { display: none; }
+
+    /* the bars keep their screen width, so the longest labels need the room */
+    #timeline .foo { font-size: .8em; }
 
     .skill-card, .pub-card { border: 0; padding: 0; box-shadow: none; }
     /* a CV with 8 full abstracts is unusable on paper; !important because the
@@ -838,7 +851,7 @@ color: #777;
 }
 
 /* four cards: two by two, never three and a leftover */
-@media (min-width: 640px) {
+@media (min-width: 640px), print {
 	.skill-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1081,7 +1094,7 @@ button:focus-visible {
 }
 
 /* four projects: two by two, so no row is left with a single card */
-@media (min-width: 768px) {
+@media (min-width: 768px), print {
 	.card-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1152,7 +1165,7 @@ button:focus-visible {
 .card .disclosure-panel ul + p { margin-top: .75rem; }
 .card .disclosure-panel > :last-child { margin-bottom: 0; }
 
-@media (min-width: 768px) {
+@media (min-width: 768px), print {
 	/* a lone bullet keeps the full width */
 	.description ul:not(:has(> li:only-child)) {
 		columns: 2;
@@ -1334,7 +1347,7 @@ button:focus-visible {
  *  The stylesheet previously had no breakpoints at all (only @media print), so the
  *  floated header and two-column publication grid overflowed on phones.
  */
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
 	body { margin-top: 20px; }
 
 	/* only needed where the header floats beside ABOUT ME */
