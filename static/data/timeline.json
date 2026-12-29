@@ -52,7 +52,7 @@
     "shorttitle": "Data Analytics Certificate",
     "type": "other",
     "glyph": "stats",
-    "description": "<ul><li>Acquired skills in ETL pipelines (Pandas, Numpy, SciPy, BeautifulSoup, Postgres, MongoDB), JavaScript, HTML/CSS.</li><li>Data visualization (Matplotlib, Plotly, Leaflet, D3, Tableau).</li><li>Machine Learning (Scikit-learn, TensorFlow).</li></ul>"
+    "description": "<ul><li>Acquired skills in ETL pipelines (pandas, NumPy, SciPy, Beautiful Soup, Postgres, MongoDB), JavaScript, HTML/CSS.</li><li>Data visualization (Matplotlib, Plotly, Leaflet, D3, Tableau).</li><li>Machine Learning (scikit-learn, TensorFlow).</li></ul>"
   },
   {
     "startdate": "2020-06-01",
@@ -63,7 +63,7 @@
     "shorttitle": "Data Analyst",
     "type": "experience",
     "glyph": "star",
-    "description": "<ul><li>Performed quantitative analyses (PowerBI and R), developed mathematical business models, and conducted research on improving patient access to specialty pharmaceutical products; Data sources: IQVIA and internal client data.</li><li>Developed predictive sales and revenue forecast models for Market Access Strategy and Patient Support Services teams.</li><li>Designed visualizations and draft reports and presentations for senior management and key business partners.</li></ul>"
+    "description": "<ul><li>Performed quantitative analyses (Power BI and R), developed mathematical business models, and conducted research on improving patient access to specialty pharmaceutical products; Data sources: IQVIA and internal client data.</li><li>Developed predictive sales and revenue forecast models for Market Access Strategy and Patient Support Services teams.</li><li>Designed visualizations and draft reports and presentations for senior management and key business partners.</li></ul>"
   },
   {
     "startdate": "2021-01-01",
@@ -74,7 +74,7 @@
     "shorttitle": "Data Scientist",
     "type": "experience",
     "glyph": "star",
-    "description": "<ul><li>Collaborated with customer development and marketing teams, and various stakeholders to pinpoint opportunities for leveraging statistical modeling and machine learning techniques to optimize marketing strategies and drive customer engagement.</li><li>Led, designed, and implemented marketing experiments, testing hypotheses to validate results and inform data-driven business strategies.</li><li>Identified essential data requirements, accessing both internal and external data sources to gather comprehensive datasets vital for in-depth analysis and insight generation.</li><li>Coordinated closely with data engineering teams to support efficient data collection, integration, and storage, ensuring seamless data availability for advanced analytics.</li><li>Drafted and presented detailed reports to monitor the effectiveness of marketing campaigns, providing crucial insights to guide marketing and reinvestment decisions.</li><li>Implemented critical enhancements and fixes to decision systems and statistical models, continuously improving the accuracy and reliability of predictive models and decision-making tools.</li><li><i>Lead Gaming Industry Product(s) // (1) Implementation of unsupervised learning and Bayesian statistical models to maximize player reinvestment strategies; deployed as a web app (Python, SQLServer, AWS, Docker & Streamlit). (2) Application of linear programming to recommend optimal slot machine mix (Python).</i></li></ul>"
+    "description": "<ul><li>Collaborated with customer development and marketing teams, and various stakeholders to pinpoint opportunities for leveraging statistical modeling and machine learning techniques to optimize marketing strategies and drive customer engagement.</li><li>Led, designed, and implemented marketing experiments, testing hypotheses to validate results and inform data-driven business strategies.</li><li>Identified essential data requirements, accessing both internal and external data sources to gather comprehensive datasets vital for in-depth analysis and insight generation.</li><li>Coordinated closely with data engineering teams to support efficient data collection, integration, and storage, ensuring seamless data availability for advanced analytics.</li><li>Drafted and presented detailed reports to monitor the effectiveness of marketing campaigns, providing crucial insights to guide marketing and reinvestment decisions.</li><li>Implemented critical enhancements and fixes to decision systems and statistical models, continuously improving the accuracy and reliability of predictive models and decision-making tools.</li><li><i>Lead Gaming Industry Product(s) // (1) Implementation of unsupervised learning and Bayesian statistical models to maximize player reinvestment strategies; deployed as a web app (Python, SQL Server, AWS, Docker & Streamlit). (2) Application of linear programming to recommend optimal slot machine mix (Python).</i></li></ul>"
   },
   {
     "startdate": "2024-08-01",
