@@ -56,6 +56,7 @@ Career entries and skills are **data**, not markup:
   of its heading in `index.html`, so that hovering the heading picks out its part.
   A skill may appear under several groups: it is drawn once and listed under each.
   `_highlights` picks the skills phones show before a group is opened.
+  A `general` skill with "coffee" in its name gets the easter egg.
   Other keys beginning with `_` are treated as comments and skipped.
 
 Portfolio cards are still hand-written in `index.html`.
