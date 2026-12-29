@@ -115,12 +115,27 @@
 				<article class="skill-card">
 					<img class="skill-icon" src="./static/images/prompt.svg" alt="" width="28" height="28">
 					<h3 class="subtitle" id="programming">Programming</h3>
-					<p class="skill-description">My language of choice is Python, and I also work with SQL, JavaScript and HTML/CSS. By the way, this resume is built using HTML, Bootstrap, CSS and Javascript D3.</p>
+					<p class="skill-description">My language of choice is Python, and I also work with SQL, JavaScript, HTML/CSS, Flask and Git. By the way, this resume is built using HTML, Bootstrap, CSS and Javascript D3.</p>
 				</article>
 			</div>
 
-			<div id="listofskills">
-				<h3 class="skills-cloud-label"><i>Other skills</i></h3>
+			<div id="languages">
+				<h3>Languages &amp; Coffee</h3>
+				<ul class="orders">
+					<li class="order"><span><strong>French</strong> native</span> <q lang="fr">Un café, s’il vous plaît.</q></li>
+					<li class="order"><span><strong>Creole</strong> native</span> <q lang="ht">Yon kafe, tanpri.</q></li>
+					<li class="order"><span><strong>Spanish</strong> fluent</span> <q lang="es">Un café, por favor.</q></li>
+					<li>
+						<svg class="cup" width="46" height="42" viewBox="0 0 46 42" aria-hidden="true">
+							<clipPath id="cup-inside"><path d="M7 15h26v11a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10z"/></clipPath>
+							<g clip-path="url(#cup-inside)"><rect class="cup-coffee" x="7" y="15" width="26" height="21"/></g>
+							<path class="cup-stream" d="M20 1v30"/>
+							<path d="M7 15h26v11a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10zM33 18h3a4.500 4.500 0 0 1 0 9h-3M5 40h30"/>
+							<path class="cup-steam" d="M14 12c-3-3 3-4 0-7"/><path class="cup-steam" d="M20 12c-3-3 3-4 0-7"/><path class="cup-steam" d="M26 12c-3-3 3-4 0-7"/>
+						</svg>
+						<strong>Making Coffee</strong>
+					</li>
+				</ul>
 			</div>
 
 		</article>
@@ -515,6 +530,7 @@ function topFunction() {
 
 		<!-- D3 v3: timeline.js and skills.js use the v3 API (d3.time.scale, callback-style d3.json) -->
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.4.11/d3.min.js" integrity="sha384-0kO9xYt0UUha4h833g5R9+L6C7mAhmsemRJMQW+xHAorG4j3Y76k/9OlGzbzU+Cj" crossorigin="anonymous"></script>
+		<script src="./static/js/unfurl.js"></script>
 		<script src="./static/js/timeline.js"></script>
 		<script src="./static/js/skills.js"></script>
 		<script src="./static/js/publications.js"></script>

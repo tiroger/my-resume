@@ -27,7 +27,8 @@ Procfile                web: gunicorn app:app
 index.html              the whole page (Flask renders it as a template)
 static/css/resume.css   all custom styling; Bootstrap 4 comes from a CDN
 static/js/timeline.js   D3 career timeline + the Experience/Education sections
-static/js/skills.js     Other skills, drawn as a nerve cell
+static/js/unfurl.js     a job unfurling from its timeline bar
+static/js/skills.js     the printed skills list, and the coffee the languages order
 static/js/publications.js  publication cards, from static/data/publications.json
 static/js/disclosure.js    cards that slide open over the page
 static/js/cycling.js       cycling widget in Online Presence
@@ -48,17 +49,13 @@ Career entries and skills are **data**, not markup:
   `type` must be `experience`, `education`, or `other`; those map to the
   Experience, Education, and Continuing Education sections.
   `glyph` is left over from the old entry icons and is ignored.
+  `skills` maps each skill to the exact words in `description` that show it in
+  use; pointing at a bar on the timeline unfurls them.
   Leave `enddate` as `""` for an ongoing role — the timeline reads that as
   "Present" and extends the scale to today.
-- `static/data/skills.json` — groups of skill names, drawn as a nerve cell:
-  neuroscience is the dendrites, data science the cell body, ML engineering the
-  axon, programming the terminals, and `general` the support cells. The drawing
-  adapts to the number of skills. Each key except `general` must match the `id`
-  of its heading in `index.html`, so that hovering the heading picks out its part.
-  A skill may appear under several groups: it is drawn once and listed under each.
-  `_highlights` picks the skills phones show before a group is opened.
-  A `general` skill with "coffee" in its name gets the easter egg.
-  Other keys beginning with `_` are treated as comments and skipped.
+- `static/data/skills.json` — groups of skill names, listed in full when the page
+  is printed. Keys beginning with `_` are treated as comments and skipped.
+  The languages and coffee shown on screen are in `index.html`.
 
 Portfolio cards are still hand-written in `index.html`.
 

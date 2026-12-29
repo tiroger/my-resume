@@ -1,18 +1,9 @@
 {
   "_comment": [
-    "Drawn as a nerve cell by static/js/skills.js. Keys must match the id of the",
-    "corresponding heading in index.html, so that hovering it picks out its part.",
-    "A skill listed under several keys is drawn once and listed under each.",
-    "'general' has no heading: those are the support cells under the drawing.",
-    "'_highlights' are the skills shown on phones before a group is opened."
+    "Printed in full by static/js/skills.js. On screen, the timeline shows skills",
+    "at work instead: see \"skills\" in timeline.json. The languages and coffee",
+    "shown on screen are in index.html, so change them in both places."
   ],
-
-  "_highlights": {
-    "neuroscience": ["Alzheimer's Disease", "Gene Editing (RNAi, Viral Vectors)", "Experimental Design"],
-    "datascience": ["Predictive Modeling", "Time-Series Forecasting", "Bayesian Statistics"],
-    "mlengineering": ["AWS", "Terraform", "SageMaker"],
-    "programming": ["Python", "SQL", "JavaScript", "D3.js"]
-  },
 
   "neuroscience": [
     "CNS Disease Research",

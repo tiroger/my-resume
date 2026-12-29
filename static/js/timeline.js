@@ -33,12 +33,6 @@ function parseYear(year) {
 	return new Date(year, 0, 1);
 }
 
-// true calendar overlap between two entries
-function overlaps(a, b) {
-	return parseDate(a.enddate) >= parseDate(b.startdate) &&
-	       parseDate(a.startdate) <= parseDate(b.enddate);
-}
-
 function getWidth(t) {
     return x(parseDate(t.enddate)) - x(parseDate(t.startdate))
 }
@@ -223,81 +217,6 @@ function draw() {
 
 	bar.append("div")
 
-		.on("click", scrollToEntry)
-
-
-		.on("mouseout", function(d) {
-			d3.select("#timeline")
-				.selectAll("div.foo")
-				.data(dataset, key_func)
-				.transition()
-				.duration(dur(500))
-				.style("opacity",1)
-
-			d3.select("#timeline .year")
-				.transition()
-				.duration(dur(500))
-				.style("width", 0)
-				.style("margin-left", 0)
-				.style("opacity",0)
-		})
-
-		.on("mouseover", function(d) {
-
-			var startyear = parseDate(d.startdate).getFullYear();
-			var endyear = parseDate(d.enddate).getFullYear();
-
-			var filteredyears = years.filter(function(y) {
-				return (y <= endyear) && (y >= startyear);
-			});
-
-			d3.select("#timeline")
-				.selectAll("div.year")
-				.remove()
-
-			var yeardiv2 = d3.select("#timeline")
-				.append("div")
-				.attr("class","year")
-
-			if (filteredyears.length) {
-				var bandLeft = x(parseYear(filteredyears[0]));
-				var bandWidth = x(parseYear(filteredyears[filteredyears.length-1] + 1)) - bandLeft;
-
-				// start collapsed at the hovered bar and widen out to the span,
-				// rather than snapping in at full width
-				yeardiv2
-					.style("margin-left", getMargin(d) + "px")
-					.style("width", "0px")
-					.style("background-color", "#eee")
-					.html("&nbsp;")
-					.transition()
-					.duration(dur(380))
-					.ease("cubic-out")
-					.style("margin-left", bandLeft + "px")
-					.style("width", bandWidth + "px")
-			}
-
-			// Highlight everything that genuinely ran at the same time as the
-			// hovered entry. This used to test whether an entry's START year fell
-			// inside the hovered band, which dimmed concurrent roles that had
-			// begun earlier -- hovering the 2019 certificate dimmed the
-			// Principal Investigator role it was taken during.
-			d3.select("#timeline")
-				.selectAll("div.foo")
-				.data(dataset.filter(function(o) { return overlaps(o, d); }), key_func)
-				.transition()
-				.duration(dur(500))
-				.style("opacity", 1)
-
-			d3.select("#timeline")
-				.selectAll("div.foo")
-				.data(dataset.filter(function(o) { return !overlaps(o, d); }), key_func)
-				.transition()
-				.duration(dur(500))
-				.style("opacity", .2)
-
-		})
-
 		.attr("class", function(t) { return "bar " + t.type })
 		// Final position straight away, zero width, then grow. The bars used to
 		// animate margin-left from 0 as well, so they slid in from the left edge
@@ -321,9 +240,7 @@ function draw() {
 		.each(function(d, i) {
 			d3.select(this).transition().delay(dur(BAR_STAGGER * i + 180))
 				.duration(dur(400)).style("opacity", 1);
-		})
-
-		.on("click", scrollToEntry);
+		});
 
 	bar.append("span").html(function(t) {  return(getTitle(t)) })
 
@@ -331,9 +248,7 @@ function draw() {
 		.each(function(d, i) {
 			d3.select(this).transition().delay(dur(BAR_STAGGER * i + 260))
 				.duration(dur(400)).style("opacity", 1);
-		})
-
-		.on("click", scrollToEntry);
+		});
 
 	bar.style("padding-left",function(t) { return getMargin(t) + "px";} )
 		.style("text-indent", function(t) { return "-" + getMargin(t) + "px"} )
@@ -396,6 +311,8 @@ function draw() {
 	renderSection("#experience", "experience");
 	renderSection("#education", "education");
 	renderSection("#other", "other");
+
+	unfurl(dataset, { dates: entryDate, goTo: scrollToEntry });
 }
 
 
