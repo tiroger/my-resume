@@ -904,6 +904,53 @@ color: #777;
 	margin-bottom: .2em;
 }
 
+/* Section dividers: the voltage trace drawn over each <hr> by static/js/dividers.js */
+.trace { position: relative; }
+.trace-line, .trace-label { display: none; }
+
+@media screen {
+	.trace hr { margin-top: 1.5rem; border-color: transparent; }   /* room for the spike */
+	.trace-line {
+		display: block;
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 1px;
+		overflow: visible;
+		pointer-events: none;
+	}
+	.trace-label {
+		display: block;
+		position: absolute;
+		right: 90px;   /* clear of the Top button */
+		bottom: 3px;
+		font-size: 13px;
+		line-height: 1;
+		color: #6b6b6b;
+	}
+}
+
+.trace-line path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.trace-rest { stroke: #d3d8dc; stroke-width: 1.2px; }
+.trace-pulse {
+	stroke: #0084a6;
+	stroke-width: 1.6px;
+	stroke-dasharray: 7 200;
+	stroke-dashoffset: 8;     /* just off the left end */
+	visibility: hidden;
+}
+.is-firing .trace-pulse { visibility: visible; animation: trace-pulse 2s linear .15s both; }
+
+@keyframes trace-pulse {
+	from { stroke-dashoffset: 8; }
+	to { stroke-dashoffset: -101; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.is-firing .trace-pulse { visibility: hidden; animation: none; }
+}
+
 /* Other skills: the nerve cell drawn by static/js/skills.js */
 #listofskills {
 	--neuroscience: #0084a6;
