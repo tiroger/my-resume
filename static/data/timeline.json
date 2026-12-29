@@ -7,6 +7,9 @@
     "organization": "Hunter College - City University of New York",
     "shorttitle": "BS, Chemistry",
     "type": "education",
+    "skills": {
+      "Organic synthesis": "Synthesized and characterized"
+    },
     "glyph": "education",
     "description": "<ul><li>Synthesized and characterized theoretically significant molecules to expand our understanding of aromaticity.</li></ul>"
   },
@@ -18,6 +21,11 @@
     "organization": "Columbia University Irving Medical Center",
     "shorttitle": "PhD, Neuroscience",
     "type": "education",
+    "skills": {
+      "Alzheimer's disease": "pathogenesis of Alzheimer's disease",
+      "Molecular biology": "amyloid precursor protein (APP)",
+      "Mentoring": "Trained and supervised"
+    },
     "glyph": "education",
     "description": "<ul><li>Characterized a novel role of the amyloid precursor protein (APP) in the pathogenesis of Alzheimer's disease.</li><li>Trained and supervised several undergraduate students.</li></ul>"
   },
@@ -29,6 +37,13 @@
     "organization": "Columbia University Irving Medical Center",
     "shorttitle": "Postdoctoral Researcher",
     "type": "experience",
+    "skills": {
+      "Mouse models": "transgenic mouse models",
+      "Gene editing": "gene editing tools (RNAi, viral vectors)",
+      "Molecular biology": "molecular pathways",
+      "Bioinformatics": "bioinformatics project",
+      "Alzheimer's disease": "Alzheimer’s disease"
+    },
     "glyph": "star",
     "description": "<ul><li>Generated and characterized transgenic mouse models to investigate the roles of several novel biomarkers in driving Alzheimer’s disease pathology; developed various gene editing tools (RNAi, viral vectors) to identify molecular pathways contributing to synaptic dysfunction.</li><li>Co-led a novel bioinformatics project for a non-biased approach to identify Alzheimer’s disease associated genes.</li></ul>"
   },
@@ -40,6 +55,16 @@
     "organization": "Columbia University Irving Medical Center",
     "shorttitle": "Principal Investigator",
     "type": "experience",
+    "skills": {
+      "Alzheimer's disease": "Alzheimer's and Huntington's disease pathogenesis",
+      "Team leadership": "Managed team (5 members)",
+      "Experimental design": "Designed experiments",
+      "R": "R",
+      "AWS": "AWS",
+      "Scientific writing": "journal and grant manuscripts",
+      "Teaching": "Conducted lectures",
+      "Python": "Python"
+    },
     "glyph": "star",
     "description": "<ul><li>Led a translational research program focused on identifying novel biomarkers and druggable proteins involved in Alzheimer's and Huntington's disease pathogenesis; responsible for all aspects of the execution of projects, including regulatory obligations.</li><li>Managed team (5 members) and daily laboratory operations: procured and allocated resources to research projects, including recruiting, training, and supervising, resolving technical difficulties, and documenting issues related to methods and data.</li><li>Designed experiments, reviewed, analyzed, and interpreted data, performed quality control, and managed records (R, AWS).</li><li>Drafted and reviewed journal and grant manuscripts, SOPs, protocols, and progress reports.</li><li>Conducted lectures for medical and graduate students and led various career development workshops and coding bootcamps (Python).</li></ul>"
   },
@@ -51,6 +76,20 @@
     "organization": "Columbia University School of Engineering",
     "shorttitle": "Data Analytics Certificate",
     "type": "other",
+    "skills": {
+      "pandas": "pandas",
+      "NumPy": "NumPy",
+      "SciPy": "SciPy",
+      "PostgreSQL": "Postgres",
+      "MongoDB": "MongoDB",
+      "JavaScript": "JavaScript",
+      "Data visualization": "Data visualization",
+      "Plotly": "Plotly",
+      "D3": "D3",
+      "Tableau": "Tableau",
+      "scikit-learn": "scikit-learn",
+      "TensorFlow": "TensorFlow"
+    },
     "glyph": "stats",
     "description": "<ul><li>Acquired skills in ETL pipelines (pandas, NumPy, SciPy, Beautiful Soup, Postgres, MongoDB), JavaScript, HTML/CSS.</li><li>Data visualization (Matplotlib, Plotly, Leaflet, D3, Tableau).</li><li>Machine Learning (scikit-learn, TensorFlow).</li></ul>"
   },
@@ -62,6 +101,13 @@
     "organization": "Insight Health Analytics",
     "shorttitle": "Data Analyst",
     "type": "experience",
+    "skills": {
+      "Power BI": "Power BI",
+      "R": "R",
+      "Business modeling": "mathematical business models",
+      "Forecasting": "forecast models",
+      "Data visualization": "visualizations"
+    },
     "glyph": "star",
     "description": "<ul><li>Performed quantitative analyses (Power BI and R), developed mathematical business models, and conducted research on improving patient access to specialty pharmaceutical products; Data sources: IQVIA and internal client data.</li><li>Developed predictive sales and revenue forecast models for Market Access Strategy and Patient Support Services teams.</li><li>Designed visualizations and draft reports and presentations for senior management and key business partners.</li></ul>"
   },
@@ -73,6 +119,19 @@
     "organization": "Analytics Intell",
     "shorttitle": "Data Scientist",
     "type": "experience",
+    "skills": {
+      "Machine learning": "machine learning techniques",
+      "Statistical modeling": "statistical modeling",
+      "Experimental design": "marketing experiments, testing hypotheses",
+      "Unsupervised learning": "unsupervised learning",
+      "Bayesian statistics": "Bayesian statistical models",
+      "Linear programming": "linear programming",
+      "Python": "Python",
+      "SQL Server": "SQL Server",
+      "AWS": "AWS",
+      "Docker": "Docker",
+      "Streamlit": "Streamlit"
+    },
     "glyph": "star",
     "description": "<ul><li>Collaborated with customer development and marketing teams, and various stakeholders to pinpoint opportunities for leveraging statistical modeling and machine learning techniques to optimize marketing strategies and drive customer engagement.</li><li>Led, designed, and implemented marketing experiments, testing hypotheses to validate results and inform data-driven business strategies.</li><li>Identified essential data requirements, accessing both internal and external data sources to gather comprehensive datasets vital for in-depth analysis and insight generation.</li><li>Coordinated closely with data engineering teams to support efficient data collection, integration, and storage, ensuring seamless data availability for advanced analytics.</li><li>Drafted and presented detailed reports to monitor the effectiveness of marketing campaigns, providing crucial insights to guide marketing and reinvestment decisions.</li><li>Implemented critical enhancements and fixes to decision systems and statistical models, continuously improving the accuracy and reliability of predictive models and decision-making tools.</li><li><i>Lead Gaming Industry Product(s) // (1) Implementation of unsupervised learning and Bayesian statistical models to maximize player reinvestment strategies; deployed as a web app (Python, SQL Server, AWS, Docker & Streamlit). (2) Application of linear programming to recommend optimal slot machine mix (Python).</i></li></ul>"
   },
@@ -84,6 +143,21 @@
     "organization": "CCT",
     "shorttitle": "Principal Data Scientist",
     "type": "experience",
+    "skills": {
+      "SageMaker": "SageMaker",
+      "Airflow": "Airflow",
+      "Step Functions": "Step Functions",
+      "Time-series models": "time-series models",
+      "Deep learning": "deep learning",
+      "LightGBM": "LightGBM",
+      "AutoGluon": "AutoGluon",
+      "Docker": "Docker",
+      "GitHub Actions": "GitHub Actions",
+      "Terraform": "Terraform",
+      "AWS": "AWS",
+      "Polars": "Polars",
+      "Dash": "Dash"
+    },
     "glyph": "star",
     "description": "<ul><li>Took <a href=\"https://cct.io/insight-intelligence/\" target=\"_blank\" rel=\"noopener noreferrer\">Kiosk Intelligence</a>, a product that forecasts how much cash each casino kiosk will need, from a serverless prototype to a production platform now used by multiple casino clients (Step Functions, SageMaker, Airflow).</li><li>Published case studies report <a href=\"https://cct.io/kiosk-intelligence-gila/\" target=\"_blank\" rel=\"noopener noreferrer\">27% fewer fill trips</a> year over year at Gila River's Lone Butte casino and <a href=\"https://cct.io/kiosk-intelligence-roi/\" target=\"_blank\" rel=\"noopener noreferrer\">33% fewer overnight fill trips</a> in the first week at a high-volume California resort.</li><li>Lead developer of the pipelines that check for fresh data, train models on GPUs, and deliver forecasts for each client; new clients are added through configuration, not new code.</li><li>Combined statistical, deep learning, and pretrained time-series models so that both established kiosks and new ones with little history get a forecast (AutoGluon, Chronos, LightGBM).</li><li>Built tools that run candidate models in isolation and compare their accuracy, runtime, and forecasts with production before anything is released (SageMaker, Docker, GitHub Actions).</li><li>Built the dashboard that monitors CCT's machine learning pipelines, scoring forecasts against actual demand and flagging failed runs, missing data, and drift (Dash, ECharts, Polars, CloudWatch).</li><li>Wrote much of the Terraform that runs the pipeline and dashboard on AWS, including the dashboard's hosting, container registries, and SageMaker permissions, with changes deployed through GitHub Actions.</li><li>Built a player analytics companion web app for casino marketing teams, from scheduled data refreshes and model training to a release check that blocks models whose accuracy drops, and the interface that predicts visits and value and builds campaign lists (LightGBM, Polars, DuckDB, Dash).</li></ul>"
   }
