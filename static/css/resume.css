@@ -1165,13 +1165,16 @@ color: #777;
  *  The traditional resume  -- static/js/paper.js
  */
 
-#paper-link { margin: .45em 0 0; font-size: 16px; visibility: hidden; }
+/* a small printer in the corner of the contact card */
+#contactbox { position: relative; }
+#paper-link { position: absolute; right: 6px; bottom: 4px; margin: 0; line-height: 0; visibility: hidden; }
 .has-paper #paper-link { visibility: visible; }
-#paper-link a { display: inline-flex; align-items: center; gap: 7px; }
+#paper-link a { display: block; padding: 8px; color: #7a858c; transition: color .2s ease; }
+#paper-link a:hover, #paper-link a:focus-visible { color: #00667c; }
 #paper-link path {
 	fill: none;
 	stroke: currentColor;
-	stroke-width: 1.4px;
+	stroke-width: 1.3px;
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
@@ -1782,7 +1785,6 @@ button:focus-visible {
 	#name { font-size: 22px; }
 	#job-title { margin: 2px 0 6px; font-size: clamp(14px, 4.4vw, 15px); }
 	.job-break { display: block; height: 0; overflow: hidden; }   /* a line for each title */
-	#paper-link { font-size: 15px; }
 	#headshot { flex: none; position: relative; width: 84px; }
 	#headshot img {
 		position: absolute;
@@ -1794,6 +1796,7 @@ button:focus-visible {
 		object-fit: cover;
 		object-position: 35% 0;
 	}
+	#contact-email { padding-right: 26px; }   /* clear of the printer */
 
 	/* let wide content scroll inside itself instead of the page */
 	#timeline { overflow-x: auto; }
@@ -1809,4 +1812,12 @@ button:focus-visible {
 	.cycling-spoke { stroke-width: 1; }
 	.cycling-wheel.is-all .cycling-spoke { stroke-width: .7; }
 
+}
+
+/* the narrowest phones: a slimmer photo leaves room for the printer */
+@media screen and (max-width: 350px) {
+	#headshot { width: 62px; }
+	#contact-email { padding-right: 0; }
+	#paper-link { right: 0; }
+	#paper-link a { padding: 8px 4px; }
 }
