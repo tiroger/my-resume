@@ -107,11 +107,11 @@
 
 	/* ---- rider ---- */
 
-	// A small bike and rider beside the heading. Returns a function that poses
+	// A small bike and rider, standing in for the last word of the heading. Returns a function that poses
 	// them for a wheel turned by so many degrees on a slope of so many degrees.
 	function drawRider(heading) {
 		var LEG = 8.2, CRANK = 3, hip = [16.5, 13], axle = [19.5, 25.5];
-		var bike = heading.append("svg").attr("class", "cycling-rider").attr("aria-hidden", "true")
+		var bike = heading.append("svg").attr("class", "cycling-rider").attr("role", "img").attr("aria-label", "bike")
 			.attr("width", 44).attr("height", 34).attr("viewBox", "0 0 44 34").append("g");
 
 		function line(kind, d) { return bike.append("path").attr("class", "is-" + kind).attr("d", d); }
@@ -161,7 +161,7 @@
 
 		var showAll = false, frame = null, scene = null;
 
-		var heading = host.append("h3").attr("class", "cycling-heading").append("span").text("On the bike");
+		var heading = host.append("h3").attr("class", "cycling-heading").append("span").text("On the");
 		var pose = drawRider(heading);
 		heading.on("pointerenter", function () { if (!frame) { roll(); } });
 		var head = host.append("div").attr("class", "cycling-head");
