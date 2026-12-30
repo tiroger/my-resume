@@ -1,0 +1,56 @@
+{
+  "_comment": [
+    "The traditional resume, drawn by static/js/paper.js. Its jobs and degrees are the",
+    "\"paper\" fields in timeline.json. Publications are picked by id from publications.json."
+  ],
+  "name": "Roger Lefort, PhD",
+  "headline": "Principal Data Scientist | Machine Learning Engineer",
+  "summary": "Principal data scientist and machine learning engineer who takes models from first experiment to production: data pipelines, training, deployment, monitoring, and the cloud infrastructure underneath. Trained as a neuroscientist, with a strong background in statistics and experimental design.",
+  "links": [
+    "resume.cyclingscientist.com",
+    "linkedin.com/in/roger-lefort",
+    "github.com/tiroger"
+  ],
+  "skills": {
+    "Modeling": "Forecasting, Bayesian statistics, unsupervised learning, linear programming, experimental design",
+    "ML engineering": "AWS, SageMaker, Airflow, Step Functions, Docker, Terraform, CI/CD (GitHub Actions)",
+    "Programming": "Python (pandas, Polars, NumPy, scikit-learn, LightGBM, AutoGluon, TensorFlow), R, SQL, JavaScript, D3.js, Streamlit, Flask, Git",
+    "Neuroscience": "Alzheimer's disease, transgenic mouse models, gene editing, molecular biology, bioinformatics",
+    "Languages": "French (native), Creole (native), Spanish (fluent)"
+  },
+  "projects": [
+    {
+      "name": "WindChaser",
+      "url": "https://windchaser.io",
+      "text": "Predicts how long each cycling segment will take in the forecast wind, hour by hour for the week ahead, with models refitted daily (Python, Next.js, AWS, Terraform)."
+    },
+    {
+      "name": "2026 Election Forecast",
+      "url": "https://election.cyclingscientist.com",
+      "text": "A forecast of every 2026 U.S. Senate and House race, from polls, fundamentals and 40,000 simulated elections (Python, SciPy)."
+    },
+    {
+      "name": "State of the Union NLP",
+      "url": "https://github.com/tiroger/NLP-SOTU",
+      "text": "A natural-language analysis of 243 messages from 1790 to 2026, about 2 million words (Hugging Face Transformers, spaCy, scikit-learn)."
+    }
+  ],
+  "publications": [
+    {
+      "id": "pmid30937395",
+      "journal": "Communications Biology"
+    },
+    {
+      "id": "pmid25588580",
+      "journal": "Neurotherapeutics"
+    },
+    {
+      "id": "pmid23748737",
+      "journal": "Nature Communications"
+    },
+    {
+      "id": "pmid22855816",
+      "journal": "Journal of Neuroscience"
+    }
+  ]
+}
