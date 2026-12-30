@@ -29,6 +29,7 @@ static/css/resume.css   all custom styling; Bootstrap 4 comes from a CDN
 static/js/timeline.js   D3 career timeline + the Experience/Education sections
 static/js/unfurl.js     a job unfurling from its timeline bar
 static/js/skills.js     the printed skills list, and the coffee the languages order
+static/js/paper.js      the traditional two-page resume, for printing
 static/js/publications.js  publication cards, from static/data/publications.json
 static/js/disclosure.js    cards that slide open over the page
 static/js/cycling.js       cycling widget in Online Presence
@@ -51,10 +52,14 @@ Career entries and skills are **data**, not markup:
   `glyph` is left over from the old entry icons and is ignored.
   `skills` maps each skill to the exact words in `description` that show it in
   use; pointing at a bar on the timeline unfurls them.
+  `paper` is the shorter wording for the printed resume.
   Leave `enddate` as `""` for an ongoing role — the timeline reads that as
   "Present" and extends the scale to today.
+- `static/data/resume.json` — the rest of the printed resume: summary, skills,
+  projects, and which publications to list. `paper.js` starts a new page when one
+  is full, so check that it still fits on two after adding to it.
 - `static/data/skills.json` — groups of skill names, listed in full when the page
-  is printed. Keys beginning with `_` are treated as comments and skipped.
+  is printed without the resume (if `paper.js` fails to load its data). Keys beginning with `_` are treated as comments and skipped.
   The languages and coffee shown on screen are in `index.html`.
 
 Portfolio cards are still hand-written in `index.html`.

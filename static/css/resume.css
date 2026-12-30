@@ -1162,6 +1162,162 @@ color: #777;
 }
 
 /*
+ *  The traditional resume  -- static/js/paper.js
+ */
+
+#paper-link { margin: .45em 0 0; font-size: 16px; visibility: hidden; }
+.has-paper #paper-link { visibility: visible; }
+#paper-link a { display: inline-flex; align-items: center; gap: 7px; }
+#paper-link path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.4px;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.paper { display: none; }
+.is-paper .paper { display: block; }
+.paper.is-measuring { display: block; position: absolute; top: 0; left: 0; width: 816px; visibility: hidden; }
+
+/* out of sight but still laid out, so that nothing on it has to be redrawn */
+.is-paper > .container {
+	position: absolute;
+	right: 0;
+	left: 0;
+	height: 0;
+	overflow: hidden;
+	visibility: hidden;
+}
+.is-paper { min-height: 100%; height: auto !important; margin-top: 0; background: #e9edef; }
+.is-paper #myBtn { display: none !important; }
+
+.paper-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	max-width: 816px;
+	margin: 0 auto;
+	padding: 20px 0 16px;
+	font-size: 1rem;
+	font-weight: 400;
+}
+.paper-back { padding: 10px 0; color: #1a5fa8; }
+.paper-back::before { content: "\2039"; margin-right: .5em; }
+.paper-bar button {
+	min-height: 44px;
+	padding: 0 20px;
+	border: 0;
+	border-radius: 22px;
+	background: #00667c;
+	font: inherit;
+	color: #fff;
+}
+.paper-bar button:hover { background: #00293c; }
+
+.paper-sheet {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 816px;                /* Letter: 8.5 by 11in */
+	min-height: 1056px;
+	margin: 0 auto 28px;
+	padding: 46px 60px 28px;
+	background: #fff;
+	box-shadow: 0 6px 28px rgba(0, 41, 60, .18);
+	font-family: Avenir, 'Avenir Next', 'Nunito Sans', 'Segoe UI', Arial, sans-serif;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.42;
+	color: #1c1c1c;
+}
+.is-paper .paper-sheet { animation: paper-unroll .55s cubic-bezier(.2, .7, .2, 1); }
+@keyframes paper-unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+.paper-sheet a { color: inherit; }
+.paper-sheet strong { font-weight: 700; }
+.paper-sheet p { margin: 0; }
+.paper-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.paper-head h1 { margin: 0; font-size: 34px; font-weight: 400; line-height: 1.1; color: #00293c; }
+.paper-head p { margin-top: 5px; font-size: 15px; color: #4d565b; }
+.paper-head address { margin: 0; font-size: 12.5px; line-height: 1.5; text-align: right; }
+.paper-head address a { display: block; }
+.paper-sheet .paper-summary { margin: 15px 0 6px; font-size: 13.8px; line-height: 1.5; }
+
+.paper-sheet h2,
+.paper-row { display: grid; grid-template-columns: 122px minmax(0, 1fr); column-gap: 22px; }
+.paper-sheet h2 {
+	align-items: center;
+	margin: 13px 0 9px;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #00667c;
+}
+.paper-sheet h2:first-child { margin-top: 0; }
+.paper-sheet h2::after { content: ""; height: 1px; background: #b9c9ce; }
+.paper-row { margin-bottom: 3px; }
+.paper-side { font-size: 12.5px; line-height: 1.47; color: #4d565b; }
+.paper-side strong { color: #1c1c1c; }
+.paper-row h3 { margin: 0 0 3px; font-family: inherit; font-size: 15px; font-weight: 400; line-height: 1.35; }
+.paper-row h3 strong { margin-right: .3em; }
+.paper-row ul { margin: 0 0 8px; padding-left: 15px; }
+.paper-row li { margin-bottom: 2px; }
+.paper-sheet footer {
+	display: flex;
+	justify-content: space-between;
+	margin-top: auto;
+	padding-top: 8px;
+	font-size: 12px;
+	color: #5f6b73;
+}
+
+@media screen and (max-width: 860px) {
+	.paper-bar { padding: 12px 15px; }
+	.paper:not(.is-measuring) .paper-sheet {
+		width: auto;
+		min-height: 0;
+		margin: 0;
+		padding: 24px 20px;
+		box-shadow: none;
+		font-size: 15px;
+	}
+	.paper:not(.is-measuring) .paper-sheet + .paper-sheet { padding-top: 0; }
+	.paper:not(.is-measuring) footer { display: none; }
+}
+
+@media screen and (max-width: 600px) {
+	.paper:not(.is-measuring) .paper-head { display: block; }
+	.paper:not(.is-measuring) address { margin-top: 12px; font-size: 14px; text-align: left; }
+	.paper:not(.is-measuring) .paper-row { display: block; margin-bottom: 10px; }
+	.paper:not(.is-measuring) .paper-side { font-size: 14px; }
+}
+
+@media print {
+	.has-paper { min-width: 0 !important; height: auto !important; margin: 0; background: #fff; }   /* Bootstrap asks for 992px */
+	.has-paper > .container { position: absolute; right: 0; left: 0; height: 0; overflow: hidden; visibility: hidden; }
+	.has-paper #myBtn, .paper-bar { display: none !important; }
+	.has-paper .paper { display: block; }
+	.has-paper .paper a { text-decoration: none; }
+	.has-paper .paper-sheet {
+		width: auto;
+		min-height: 10.9in;      /* a hair under Letter, so no blank page follows */
+		margin: 0;
+		box-shadow: none;
+		animation: none;
+		break-after: page;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+	.has-paper .paper-sheet:last-child { break-after: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.is-paper .paper-sheet { animation: none; }
+}
+
+/*
  *  Expanding cards  -- see static/js/disclosure.js
  */
 
@@ -1599,21 +1755,44 @@ button:focus-visible {
 	/* keeps the last line below the floating Top button */
 	footer { padding-bottom: 0; }
 
+	/* one card, as on wider screens: text on the left, photo filling the right */
+	header {
+		display: flex;
+		flex-direction: row-reverse;
+		margin-bottom: 15px;
+		border: 1px solid #e8e8e8;
+		border-radius: 10px;
+		overflow: hidden;
+		background: #f4f4f4;
+	}
 	#headshot, #contactbox {
 		float: none;
-		margin-left: 0;
+		margin: 0;
 		height: auto;
+		border: 0;
+		border-radius: 0;
 	}
 	#contactbox {
-		border-radius: 10px;
-		padding: 10px 15px;
-		margin-bottom: 15px;
-		font-size: 1em;
+		flex: 1;
+		min-width: 0;
+		padding: 12px;
+		font-size: 15px;
+		line-height: 1.25;
 	}
+	#name { font-size: 22px; }
+	#job-title { margin: 2px 0 6px; font-size: clamp(14px, 4.4vw, 15px); }
+	.job-break { display: block; height: 0; overflow: hidden; }   /* a line for each title */
+	#paper-link { font-size: 15px; }
+	#headshot { flex: none; position: relative; width: 84px; }
 	#headshot img {
-		height: auto;
-		max-width: 140px;
-		border-radius: 10px;
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		border: 0;
+		border-left: 1px solid #e8e8e8;
+		border-radius: 0;
+		object-fit: cover;
+		object-position: 35% 0;
 	}
 
 	/* let wide content scroll inside itself instead of the page */
