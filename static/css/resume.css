@@ -1461,7 +1461,7 @@ button:focus-visible {
 
 /* the rider, who pedals whenever the wheel below rolls */
 .cycling-rider {
-	margin: -12px 0 -6px 8px;
+	margin: -12px 0 -6px 5px;
 	vertical-align: middle;
 	overflow: visible;
 	fill: none;
